@@ -50,17 +50,17 @@
       --accent-border: #99F6E4;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
-      --text: #1F2937;
       --heading: #111827;
+      --text: #1F2937;
       --muted: #4B5563;
+      --subtle: #6B7280;
       --border: #E2E8F0;
       --error: #B91C1C;
       --error-bg: #FEF2F2;
       --error-border: #FECACA;
-      --success: #0F766E;
-      --success-bg: #F0FDFA;
       --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05), 0 14px 32px rgba(15, 23, 42, 0.04);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -68,34 +68,45 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg);
       color: var(--text);
       font-family: "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 {
       font-family: "Manjari", "Noto Sans Malayalam", sans-serif;
       color: var(--heading);
       margin: 0;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .container {
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 clamp(14px, 4vw, 24px);
     }
 
-    .fade-in {
-      animation: fadeIn 0.45s ease-out both;
+    /* Page View Transitions */
+    .page-view {
+      display: none;
+      flex: 1 0 auto;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: fadeIn 0.32s ease-out both;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -103,9 +114,10 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -114,7 +126,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
+      min-height: 64px;
+      padding: 10px 0;
     }
 
     .brand {
@@ -122,6 +135,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      text-decoration: none;
     }
 
     .logo-mark {
@@ -137,7 +151,7 @@
     }
 
     .committee-name {
-      font-size: 0.88rem;
+      font-size: clamp(0.82rem, 2.4vw, 0.94rem);
       font-weight: 600;
       color: var(--heading);
       white-space: nowrap;
@@ -145,54 +159,82 @@
       text-overflow: ellipsis;
     }
 
-    .btn-nav {
-      flex-shrink: 0;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: var(--radius);
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 0.88rem;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
       font-weight: 600;
-      transition: background-color 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, opacity 0.18s ease;
     }
 
-    .btn-nav:hover { background: var(--accent-hover); }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    /* 2. Hero */
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-nav {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--heading);
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: var(--bg); }
+
+    /* 2. Hero Section */
     .hero {
-      padding: 48px 0 32px;
+      padding: clamp(28px, 6vw, 56px) 0 clamp(20px, 4vw, 32px);
     }
 
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 40px 24px;
+      box-shadow: var(--shadow-md);
+      padding: clamp(28px, 6vw, 48px) clamp(18px, 5vw, 40px);
       text-align: center;
     }
 
-    .subtitle-pill {
-      display: inline-block;
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 14px;
     }
 
     .hero-title {
-      font-size: clamp(2.1rem, 6vw, 3rem);
+      font-size: clamp(2.1rem, 7vw, 3.2rem);
       font-weight: 700;
-      margin-bottom: 18px;
       letter-spacing: -0.01em;
+      margin-bottom: 18px;
     }
 
     .chips {
@@ -200,7 +242,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .chip {
@@ -227,46 +269,46 @@
       display: none;
       max-width: 560px;
       margin: 0 auto 22px;
-      padding: 10px 14px;
+      padding: 11px 16px;
       border-radius: var(--radius);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
     }
 
     .notice-banner.visible { display: block; }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 26px;
-      border: none;
+    .closed-box {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 16px;
       border-radius: var(--radius);
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 1rem;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error);
       font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
+      font-size: 0.94rem;
     }
 
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-primary:disabled { opacity: 0.68; cursor: not-allowed; }
+    .closed-box.visible { display: block; }
 
-    /* 3. Event Info Grid */
+    .hero-cta {
+      min-height: 48px;
+      padding: 12px 28px;
+      font-size: 1.02rem;
+    }
+
+    /* 3. Event Info Cards */
     .info-section {
-      padding: 8px 0 36px;
+      padding: 4px 0 clamp(32px, 6vw, 56px);
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -274,7 +316,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       padding: 20px;
       display: flex;
       align-items: flex-start;
@@ -282,11 +324,12 @@
     }
 
     .info-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       border-radius: 10px;
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
       display: grid;
       place-items: center;
@@ -296,9 +339,9 @@
 
     .info-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--subtle);
       margin-bottom: 3px;
     }
 
@@ -306,21 +349,81 @@
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--heading);
+      word-break: break-word;
     }
 
-    /* 4. Registration Form */
-    .form-section {
-      padding: 8px 0 48px;
+    /* Second Page: Registration Form */
+    .form-page-wrap {
+      padding: clamp(20px, 5vw, 44px) 0 clamp(36px, 6vw, 60px);
     }
 
-    .form-card {
-      max-width: 620px;
+    .form-shell {
+      max-width: 600px;
       margin: 0 auto;
+    }
+
+    .form-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .back-link:hover { background: var(--bg); }
+
+    .step-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .event-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px 24px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .event-strip strong {
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 5vw, 30px) clamp(18px, 4vw, 28px);
     }
 
     .form-head {
@@ -330,7 +433,7 @@
     }
 
     .form-head h2 {
-      font-size: 1.45rem;
+      font-size: clamp(1.3rem, 4vw, 1.55rem);
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -340,19 +443,6 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
-
-    .closed-box {
-      display: none;
-      padding: 16px;
-      border-radius: var(--radius);
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error);
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .closed-box.visible { display: block; }
 
     .alert-banner {
       display: none;
@@ -391,7 +481,8 @@
     input[type="date"],
     input[type="tel"] {
       width: 100%;
-      padding: 12px 14px;
+      min-height: 48px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: #FFFFFF;
@@ -401,35 +492,43 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    input[type="tel"] {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
     input:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
-    input.is-invalid {
-      border-color: var(--error);
-    }
+    input.is-invalid { border-color: var(--error); }
 
     input.is-invalid:focus {
       box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
     }
 
+    input[readonly] {
+      background: var(--bg);
+      color: var(--muted);
+    }
+
     .check-row {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 9px;
+      min-height: 36px;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text);
       cursor: pointer;
       user-select: none;
-      margin-bottom: 2px;
     }
 
     .check-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -445,8 +544,9 @@
 
     .submit-btn {
       width: 100%;
-      margin-top: 22px;
-      padding: 14px 20px;
+      min-height: 50px;
+      margin-top: 24px;
+      font-size: 1rem;
     }
 
     .spinner {
@@ -463,36 +563,29 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Success Panel */
-    .success-panel {
-      display: none;
+    /* Third Page: Success Screen */
+    .success-card {
       text-align: center;
-      padding: 8px 0;
-    }
-
-    .success-panel.visible {
-      display: block;
-      animation: fadeIn 0.35s ease-out both;
     }
 
     .success-badge {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: var(--success-bg);
+      background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: var(--success);
+      color: var(--accent);
       display: grid;
       place-items: center;
     }
 
-    .success-panel h3 {
-      font-size: 1.45rem;
+    .success-card h2 {
+      font-size: clamp(1.35rem, 4vw, 1.6rem);
       margin-bottom: 6px;
     }
 
-    .success-panel p {
+    .success-card p {
       margin: 0 0 18px;
       color: var(--muted);
       font-size: 0.94rem;
@@ -500,23 +593,24 @@
 
     .reg-id-pill {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: var(--radius);
       background: var(--bg);
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .reg-id-pill span {
       display: block;
       font-size: 0.78rem;
-      color: var(--muted);
+      color: var(--subtle);
     }
 
     .reg-id-pill strong {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       color: var(--accent);
       letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
     }
 
     .summary-list {
@@ -525,7 +619,7 @@
       border-radius: var(--radius);
       background: var(--bg);
       padding: 4px 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .summary-item {
@@ -540,52 +634,23 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .summary-item span { color: var(--muted); }
-    .summary-item strong { color: var(--heading); text-align: right; }
+    .summary-item span { color: var(--muted); flex-shrink: 0; }
+    .summary-item strong { color: var(--heading); text-align: right; word-break: break-word; }
 
     .success-actions {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
-    }
-
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: var(--radius);
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .btn-whatsapp:hover { background: var(--accent-hover); }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--heading);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* 5. Footer */
     footer {
+      margin-top: auto;
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 24px 0;
+      padding: 22px 0;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -595,17 +660,19 @@
       margin: 0 0 4px;
     }
 
-    .footer-contact {
-      margin: 0;
+    .footer-contact { margin: 0; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .info-grid { grid-template-columns: 1fr; gap: 12px; }
     }
 
-    @media (max-width: 740px) {
-      .info-grid { grid-template-columns: 1fr; }
-      .hero { padding: 28px 0 24px; }
-      .hero-card { padding: 30px 18px; }
-      .form-card { padding: 22px 18px; }
-      .committee-name { font-size: 0.8rem; max-width: 58vw; }
-      .btn-nav { padding: 8px 12px; font-size: 0.82rem; }
+    @media (max-width: 480px) {
+      .topbar-inner { min-height: 58px; }
+      .committee-name { max-width: 50vw; }
+      .chip { width: 100%; justify-content: center; }
+      .hero-cta { width: 100%; }
+      .form-nav-row { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -613,7 +680,7 @@
   <!-- 1. Top Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
+      <a class="brand" href="#home" id="brandHomeLink">
         <div class="logo-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/>
@@ -621,17 +688,18 @@
           </svg>
         </div>
         <span class="committee-name" id="topOrganizer">കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി</span>
-      </div>
-      <a class="btn-nav" href="#registration-section">രജിസ്റ്റർ ചെയ്യുക</a>
+      </a>
+      <button type="button" class="btn btn-primary btn-nav" id="topRegisterBtn">രജിസ്റ്റർ ചെയ്യുക</button>
     </div>
   </header>
 
-  <main>
+  <!-- PAGE 1: Home / Event Overview -->
+  <main id="pageHome" class="page-view active">
     <!-- 2. Hero -->
-    <section class="hero fade-in">
+    <section class="hero">
       <div class="container">
         <div class="hero-card">
-          <span class="subtitle-pill" id="cfgProgram">പ്രീ മാരിറ്റൽ കോഴ്സ്</span>
+          <span class="step-badge" id="cfgProgram">പ്രീ മാരിറ്റൽ കോഴ്സ്</span>
           <h1 class="hero-title" id="cfgTitle">അൽ മവദ്ദ</h1>
 
           <div class="chips">
@@ -654,20 +722,21 @@
           </div>
 
           <div id="cfgNotice" class="notice-banner" role="status"></div>
+          <div id="closedBoxHome" class="closed-box" role="status"></div>
 
-          <a class="btn-primary" href="#registration-section">
-            <span>രജിസ്റ്റർ ചെയ്യുക</span>
+          <button type="button" class="btn btn-primary hero-cta" id="nextToFormBtn">
+            <span>അടുത്തത് — രജിസ്റ്റർ ചെയ്യുക</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"/>
-              <polyline points="19 12 12 19 5 12"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
             </svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- 3. Event Info Cards -->
-    <section class="info-section fade-in" aria-label="പരിപാടിയുടെ വിവരങ്ങൾ">
+    <section class="info-section" aria-label="പരിപാടിയുടെ വിവരങ്ങൾ">
       <div class="container">
         <div class="info-grid">
           <div class="info-card">
@@ -715,19 +784,38 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- 4. Registration Form -->
-    <section class="form-section fade-in" id="registration-section" aria-labelledby="formHeading">
+  <!-- PAGE 2: Registration Form -->
+  <section id="pageForm" class="page-view" aria-labelledby="formHeading">
+    <div class="form-page-wrap">
       <div class="container">
-        <div class="form-card">
-          <div class="form-head">
-            <h2 id="formHeading">രജിസ്ട്രേഷൻ ഫോം</h2>
-            <p>പങ്കെടുക്കുന്നതിനായി താഴെയുള്ള വിവരങ്ങൾ കൃത്യമായി പൂരിപ്പിക്കുക.</p>
+        <div class="form-shell">
+          <div class="form-nav-row">
+            <button type="button" class="back-link" id="backHomeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+              </svg>
+              <span>തിരികെ</span>
+            </button>
+            <span class="step-indicator">ഘട്ടം 2 / 2 • രജിസ്ട്രേഷൻ</span>
           </div>
 
-          <div id="closedBox" class="closed-box" role="status"></div>
+          <div class="event-strip">
+            <strong id="stripTitle">അൽ മവദ്ദ</strong>
+            <span>•</span>
+            <span id="stripDate">2026 ഡിസംബർ</span>
+            <span>•</span>
+            <span id="stripVenue">വയനാട് റിസോർട്ട്</span>
+          </div>
 
-          <div id="formContainer">
+          <div class="form-card">
+            <div class="form-head">
+              <h2 id="formHeading">രജിസ്ട്രേഷൻ ഫോം</h2>
+              <p>പങ്കെടുക്കുന്നതിനായി താഴെയുള്ള വിവരങ്ങൾ കൃത്യമായി പൂരിപ്പിക്കുക.</p>
+            </div>
+
             <div id="globalAlert" class="alert-banner" role="alert" aria-live="polite"></div>
 
             <form id="registrationForm" novalidate>
@@ -806,21 +894,29 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn-primary submit-btn" id="submitBtn">
+              <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
                 <span class="spinner" aria-hidden="true"></span>
                 <span id="submitBtnText">സമർപ്പിക്കുക</span>
               </button>
             </form>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Success Confirmation -->
-          <div id="successPanel" class="success-panel" aria-live="polite">
+  <!-- PAGE 3: Success Confirmation -->
+  <section id="pageSuccess" class="page-view" aria-live="polite">
+    <div class="form-page-wrap">
+      <div class="container">
+        <div class="form-shell">
+          <div class="form-card success-card">
             <div class="success-badge" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
             </div>
-            <h3>രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h3>
+            <h2>രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h2>
             <p>അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സിലേക്കുള്ള നിങ്ങളുടെ അപേക്ഷ സ്വീകരിച്ചിരിക്കുന്നു.</p>
 
             <div class="reg-id-pill">
@@ -837,7 +933,7 @@
             </div>
 
             <div class="success-actions">
-              <a class="btn-whatsapp" id="shareWaBtn" target="_blank" rel="noopener noreferrer" href="#">
+              <a class="btn btn-primary" id="shareWaBtn" target="_blank" rel="noopener noreferrer" href="#">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="18" cy="5" r="3"/>
                   <circle cx="6" cy="12" r="3"/>
@@ -845,15 +941,16 @@
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
                   <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                 </svg>
-                വാട്സ്ആപ്പിൽ പങ്കിടുക
+                <span>വാട്സ്ആപ്പിൽ പങ്കിടുക</span>
               </a>
-              <button type="button" class="btn-secondary" id="registerAnotherBtn">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+              <button type="button" class="btn btn-secondary" id="registerAnotherBtn">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+              <button type="button" class="btn btn-secondary" id="goHomeBtn">ഹോം പേജിലേക്ക്</button>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <!-- 5. Footer -->
   <footer>
@@ -868,11 +965,18 @@
       var API_URL = 'https://script.google.com/macros/s/AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D/exec';
       var SHARE_URL = 'https://afvndesigns.github.io/al-mawadda/';
 
-      var form = document.getElementById('registrationForm');
-      var formContainer = document.getElementById('formContainer');
-      var successPanel = document.getElementById('successPanel');
-      var closedBox = document.getElementById('closedBox');
+      var pageHome = document.getElementById('pageHome');
+      var pageForm = document.getElementById('pageForm');
+      var pageSuccess = document.getElementById('pageSuccess');
+
+      var topRegisterBtn = document.getElementById('topRegisterBtn');
+      var nextToFormBtn = document.getElementById('nextToFormBtn');
+      var backHomeBtn = document.getElementById('backHomeBtn');
+      var brandHomeLink = document.getElementById('brandHomeLink');
+      var closedBoxHome = document.getElementById('closedBoxHome');
       var noticeBanner = document.getElementById('cfgNotice');
+
+      var form = document.getElementById('registrationForm');
       var globalAlert = document.getElementById('globalAlert');
       var submitBtn = document.getElementById('submitBtn');
       var submitBtnText = document.getElementById('submitBtnText');
@@ -884,14 +988,53 @@
       var placeEl = document.getElementById('place');
       var sameCheck = document.getElementById('sameAsContact');
       var registerAnotherBtn = document.getElementById('registerAnotherBtn');
+      var goHomeBtn = document.getElementById('goHomeBtn');
       var shareWaBtn = document.getElementById('shareWaBtn');
 
       var isSubmitting = false;
+      var isRegistrationOpen = true;
       var currentShareText =
         'അൽ മവദ്ദ — പ്രീ മാരിറ്റൽ കോഴ്സ്\n' +
         '2026 ഡിസംബർ • വയനാട് റിസോർട്ട്\n' +
         'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി\n\n' +
         'രജിസ്ട്രേഷനായി ലിങ്ക് തുറക്കുക:\n' + SHARE_URL;
+
+      function showPage(target, pushHash) {
+        [pageHome, pageForm, pageSuccess].forEach(function (el) {
+          el.classList.toggle('active', el === target);
+        });
+        topRegisterBtn.style.display = (target === pageHome && isRegistrationOpen) ? 'inline-flex' : 'none';
+        if (pushHash) {
+          var nextHash = target === pageForm ? '#register' : (target === pageSuccess ? '#confirmed' : '#home');
+          if (window.location.hash !== nextHash) {
+            try { history.pushState({ page: nextHash }, '', nextHash); } catch (_) { window.location.hash = nextHash; }
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openFormPage() {
+        if (!isRegistrationOpen) return;
+        showPage(pageForm, true);
+        setTimeout(function () { nameEl.focus(); }, 180);
+      }
+
+      topRegisterBtn.addEventListener('click', openFormPage);
+      nextToFormBtn.addEventListener('click', openFormPage);
+      backHomeBtn.addEventListener('click', function () { showPage(pageHome, true); });
+      goHomeBtn.addEventListener('click', function () { showPage(pageHome, true); });
+      brandHomeLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        showPage(pageHome, true);
+      });
+
+      window.addEventListener('popstate', function () {
+        if (window.location.hash === '#register' && isRegistrationOpen) {
+          showPage(pageForm, false);
+        } else {
+          showPage(pageHome, false);
+        }
+      });
 
       function getTodayIso() {
         var now = new Date();
@@ -901,21 +1044,26 @@
       }
       dobEl.max = getTodayIso();
 
-      // Sync dynamic event details if updated in Admin
+      // Sync dynamic event details from Google Sheets
       fetch(API_URL + '?action=getConfig')
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res || !res.ok || !res.config) return;
           var c = res.config;
-          if (c.malayalamTitle) document.getElementById('cfgTitle').textContent = c.malayalamTitle;
+          if (c.malayalamTitle) {
+            document.getElementById('cfgTitle').textContent = c.malayalamTitle;
+            document.getElementById('stripTitle').textContent = c.malayalamTitle;
+          }
           if (c.program) document.getElementById('cfgProgram').textContent = c.program;
           if (c.dateText) {
             document.getElementById('heroDate').textContent = c.dateText;
             document.getElementById('cardDate').textContent = c.dateText;
+            document.getElementById('stripDate').textContent = c.dateText;
           }
           if (c.venueText) {
             document.getElementById('heroVenue').textContent = c.venueText;
             document.getElementById('cardVenue').textContent = c.venueText;
+            document.getElementById('stripVenue').textContent = c.venueText;
           }
           if (c.organizerText) {
             document.getElementById('topOrganizer').textContent = c.organizerText;
@@ -933,12 +1081,21 @@
             noticeBanner.classList.add('visible');
           }
           if (c.isOpen === false) {
-            closedBox.textContent = c.closedMessage || 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു.';
-            closedBox.classList.add('visible');
-            formContainer.style.display = 'none';
+            isRegistrationOpen = false;
+            closedBoxHome.textContent = c.closedMessage || 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു.';
+            closedBoxHome.classList.add('visible');
+            nextToFormBtn.style.display = 'none';
+            topRegisterBtn.style.display = 'none';
+            if (pageForm.classList.contains('active')) {
+              showPage(pageHome, true);
+            }
           }
         })
         .catch(function () {});
+
+      if (window.location.hash === '#register') {
+        showPage(pageForm, false);
+      }
 
       function normalizeMobile(raw) {
         var digits = String(raw || '').replace(/\D/g, '');
@@ -1079,10 +1236,7 @@
         document.getElementById('sumWhatsapp').textContent = p.whatsappNumber;
         document.getElementById('sumPlace').textContent = p.place;
         shareWaBtn.href = 'https://wa.me/?text=' + encodeURIComponent(currentShareText);
-
-        formContainer.style.display = 'none';
-        successPanel.classList.add('visible');
-        successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showPage(pageSuccess, true);
       }
 
       registerAnotherBtn.addEventListener('click', function () {
@@ -1090,8 +1244,7 @@
         sameCheck.checked = false;
         whatsappEl.readOnly = false;
         clearAllErrors();
-        successPanel.classList.remove('visible');
-        formContainer.style.display = 'block';
+        showPage(pageForm, true);
         nameEl.focus();
       });
 

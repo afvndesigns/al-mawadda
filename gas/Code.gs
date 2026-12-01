@@ -99,6 +99,10 @@ function doPost(e) {
       return jsonResponse_(handleRegistration_(payload));
     case 'adminLogin':
       return jsonResponse_(handleAdminLogin_(payload));
+    case 'adminRequestPasswordReset':
+      return jsonResponse_(handleRequestPasswordReset_());
+    case 'adminCompletePasswordReset':
+      return jsonResponse_(handleCompletePasswordReset_(payload));
     case 'adminLogout':
       return jsonResponse_(handleAdminLogout_(payload));
     case 'adminDashboard':
@@ -801,4 +805,97 @@ function handleAdminChangePassword_(payload) {
 
   setAdminPassword(newPassword);
   return { ok: true, message: 'അഡ്മിൻ പാസ്‌വേഡ് മാറ്റിയിരിക്കുന്നു. / Admin password updated.' };
+}
+
+function handleRequestPasswordReset_() {
+  var cache = CacheService.getScriptCache();
+  if (cache.get('amw_pw_reset_cooldown') === '1') {
+    return {
+      ok: false,
+      message: 'Please wait 60 seconds before requesting another reset code.'
+    };
+  }
+
+  var ownerEmail = '';
+  try {
+    ownerEmail = Session.getEffectiveUser().getEmail();
+  } catch (e) {}
+
+  if (!ownerEmail) {
+    return {
+      ok: false,
+      needsManualReset: true,
+      message: 'Owner email is unavailable. Please update ADMIN_PASSWORD in Apps Script Project Settings -> Script Properties.'
+    };
+  }
+
+  var code = String(Math.floor(100000 + Math.random() * 900000));
+  cache.put('amw_pw_reset_code', sha256Hex_(code), 600);
+  cache.put('amw_pw_reset_attempts', '0', 600);
+  cache.put('amw_pw_reset_cooldown', '1', 60);
+
+  try {
+    MailApp.sendEmail({
+      to: ownerEmail,
+      subject: 'Al Mawadda Admin — Password Reset Code',
+      body:
+        'Your Al Mawadda Admin password reset verification code is: ' + code + '\n\n' +
+        'This code expires in 10 minutes. If you did not request this, you can safely ignore this email.'
+    });
+  } catch (mailErr) {
+    cache.remove('amw_pw_reset_code');
+    cache.remove('amw_pw_reset_cooldown');
+    return {
+      ok: false,
+      needsManualReset: true,
+      message: 'Email permission is not authorized yet in Apps Script. Run any function once in Apps Script Editor to authorize MailApp, or update ADMIN_PASSWORD in Project Settings -> Script Properties.'
+    };
+  }
+
+  var parts = ownerEmail.split('@');
+  var masked = parts[0].slice(0, 2) + '***@' + (parts[1] || '');
+  return {
+    ok: true,
+    maskedEmail: masked,
+    message: 'A 6-digit verification code has been sent to ' + masked + '.'
+  };
+}
+
+function handleCompletePasswordReset_(payload) {
+  var code = String((payload && payload.code) || '').trim();
+  var newPassword = String((payload && payload.newPassword) || '').trim();
+
+  if (!/^\d{6}$/.test(code)) {
+    return { ok: false, message: 'Enter the 6-digit verification code sent to your email.' };
+  }
+  if (newPassword.length < 6) {
+    return { ok: false, message: 'New password must be at least 6 characters.' };
+  }
+
+  var cache = CacheService.getScriptCache();
+  var storedHash = cache.get('amw_pw_reset_code');
+  if (!storedHash) {
+    return { ok: false, message: 'Verification code expired or not requested. Request a new code.' };
+  }
+
+  var attempts = Number(cache.get('amw_pw_reset_attempts') || '0');
+  if (attempts >= 5) {
+    cache.remove('amw_pw_reset_code');
+    return { ok: false, message: 'Too many invalid code attempts. Request a new verification code.' };
+  }
+
+  if (sha256Hex_(code) !== storedHash) {
+    cache.put('amw_pw_reset_attempts', String(attempts + 1), 600);
+    return { ok: false, message: 'Invalid verification code.' };
+  }
+
+  cache.remove('amw_pw_reset_code');
+  cache.remove('amw_pw_reset_attempts');
+  cache.remove('amw_admin_fail_count');
+  setAdminPassword(newPassword);
+
+  return {
+    ok: true,
+    message: 'Password has been reset successfully. You can now sign in with your new password.'
+  };
 }

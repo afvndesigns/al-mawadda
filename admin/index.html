@@ -24,9 +24,10 @@
       --accent-border: #99F6E4;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
-      --text: #1F2937;
       --heading: #111827;
+      --text: #1F2937;
       --muted: #4B5563;
+      --subtle: #6B7280;
       --border: #E2E8F0;
       --error: #B91C1C;
       --error-bg: #FEF2F2;
@@ -34,7 +35,8 @@
       --success: #0F766E;
       --success-bg: #F0FDFA;
       --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05), 0 14px 32px rgba(15, 23, 42, 0.04);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -47,6 +49,7 @@
       font-family: "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 {
@@ -55,6 +58,7 @@
       margin: 0;
     }
 
+    /* Login & Reset Shell */
     .login-shell {
       min-height: 100vh;
       display: grid;
@@ -63,12 +67,18 @@
     }
 
     .login-card {
-      width: min(100%, 420px);
+      width: min(100%, 430px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 5vw, 30px) clamp(18px, 4vw, 26px);
+      animation: fadeIn 0.3s ease-out both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .login-head {
@@ -111,32 +121,48 @@
       border-radius: 4px;
     }
 
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .login-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Admin App Layout */
     .admin-app {
       display: none;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 20px) 48px;
     }
 
     .admin-app.visible { display: block; animation: fadeIn 0.3s ease-out both; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     .topbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .topbar-brand h1 { font-size: 1.2rem; }
@@ -153,7 +179,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
+      min-height: 40px;
+      padding: 8px 14px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -183,42 +210,43 @@
       color: var(--error);
     }
 
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
     }
 
     .stat-card small {
       display: block;
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--subtle);
     }
 
     .stat-card strong {
       display: block;
       margin-top: 4px;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--heading);
+      font-variant-numeric: tabular-nums;
     }
 
     .badge-open {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       background: var(--accent-soft);
       color: var(--accent);
@@ -229,7 +257,7 @@
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       background: var(--error-bg);
       color: var(--error);
@@ -244,7 +272,8 @@
     }
 
     .tab-btn {
-      padding: 9px 16px;
+      min-height: 42px;
+      padding: 8px 16px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -262,14 +291,14 @@
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active { display: block; animation: fadeIn 0.24s ease-out both; }
 
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      padding: clamp(16px, 3vw, 22px);
       margin-bottom: 16px;
     }
 
@@ -289,6 +318,13 @@
       flex-wrap: wrap;
       gap: 10px;
       flex: 1;
+      min-width: 240px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     input[type="text"],
@@ -298,6 +334,7 @@
     select,
     textarea {
       width: 100%;
+      min-height: 44px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -307,13 +344,15 @@
       font-size: 0.94rem;
     }
 
+    textarea { min-height: 120px; }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
-    .search-input { max-width: 280px; }
+    .search-input { max-width: 290px; }
     .filter-select { max-width: 190px; }
 
     .form-grid {
@@ -326,6 +365,7 @@
     .field label { font-size: 0.85rem; font-weight: 600; color: var(--heading); }
     .field-full { grid-column: 1 / -1; }
 
+    /* Desktop Table + Mobile Cards */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -360,6 +400,35 @@
     .row-actions { display: flex; gap: 6px; white-space: nowrap; }
     .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); }
 
+    .mobile-cards { display: none; gap: 12px; }
+
+    .reg-mobile-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .reg-mobile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reg-mobile-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .reg-mobile-meta span { color: var(--subtle); display: block; font-size: 0.75rem; }
+
     .alert {
       display: none;
       padding: 10px 14px;
@@ -385,7 +454,7 @@
       font-size: 0.86rem;
       font-weight: 500;
       display: none;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
     }
 
     .toast.visible { display: block; }
@@ -404,11 +473,13 @@
 
     .modal-card {
       width: min(100%, 460px);
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
     }
 
     .modal-head {
@@ -444,9 +515,25 @@
     }
 
     .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-wrap { display: none; }
+      .mobile-cards { display: grid; }
+      .search-input, .filter-select { max-width: none; }
+      .topbar-actions, .toolbar-right { width: 100%; }
+      .topbar-actions .btn, .toolbar-right .btn { flex: 1; }
+      .tabs .tab-btn { flex: 1; text-align: center; }
+    }
+
+    @media (max-width: 460px) {
+      .reg-mobile-meta { grid-template-columns: 1fr; }
+      .share-actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
+  <!-- LOGIN & PASSWORD RESET SHELL -->
   <section id="loginShell" class="login-shell">
     <div class="login-card">
       <div class="login-head">
@@ -462,32 +549,70 @@
 
       <div id="setupBox" class="setup-box">
         <strong>Admin Password Not Set Yet</strong><br>
-        Open Apps Script -> <em>Project Settings -> Script Properties</em> and add <code>ADMIN_PASSWORD</code>, then reload and sign in.
+        Open Apps Script → <em>Project Settings → Script Properties</em> and add <code>ADMIN_PASSWORD</code>, or use <strong>Reset Password</strong> below once email permissions are authorized.
       </div>
 
-      <div id="loginAlert" class="alert error" role="alert"></div>
+      <div id="loginAlert" class="alert" role="alert"></div>
 
+      <!-- Sign In Form -->
       <form id="loginForm">
         <div class="field" style="margin-bottom: 12px;">
           <label for="adminPasswordInput">Password</label>
           <input type="password" id="adminPasswordInput" autocomplete="current-password" placeholder="Enter admin password" required>
         </div>
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--muted);margin-bottom:16px;cursor:pointer;">
-          <input type="checkbox" id="showLoginPw"> Show password
-        </label>
-        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;padding:12px;">Sign In</button>
+        <div class="login-meta-row">
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" id="showLoginPw"> Show password
+          </label>
+          <button type="button" class="link-btn" id="openResetPanelBtn">Reset Password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;min-height:46px;">Sign In</button>
       </form>
+
+      <!-- Forgot / Reset Password Panel -->
+      <div id="resetPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:0.96rem;color:var(--heading);">Reset Admin Password</strong>
+          <button type="button" class="link-btn" id="backToLoginBtn">← Back to Sign In</button>
+        </div>
+        <p style="margin:0 0 14px;font-size:0.85rem;color:var(--muted);">
+          Request a 6-digit verification code sent to the Apps Script owner email, then enter the code and your new password.
+        </p>
+
+        <button type="button" class="btn" id="sendResetCodeBtn" style="width:100%;margin-bottom:14px;">
+          Send 6-Digit Reset Code to Email
+        </button>
+
+        <form id="completeResetForm">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="resetCodeInput">6-Digit Verification Code</label>
+            <input type="text" id="resetCodeInput" inputmode="numeric" maxlength="6" placeholder="000000" required>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="resetNewPw">New Password (min 6 chars)</label>
+            <input type="password" id="resetNewPw" minlength="6" placeholder="Enter new password" required>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="resetConfPw">Confirm New Password</label>
+            <input type="password" id="resetConfPw" minlength="6" placeholder="Confirm new password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="completeResetBtn" style="width:100%;min-height:46px;">
+            Verify Code &amp; Reset Password
+          </button>
+        </form>
+      </div>
     </div>
   </section>
 
+  <!-- ADMIN WORKSPACE -->
   <main id="adminApp" class="admin-app">
     <header class="topbar">
       <div class="topbar-brand">
         <h1>അൽ മവദ്ദ — Admin Panel</h1>
-        <span>Registrations, Event Details &amp; Sharing</span>
+        <span>Registrations, Event Details, Sharing &amp; Password Reset</span>
       </div>
       <div class="topbar-actions">
-        <a class="btn" href="../" target="_blank" rel="noopener noreferrer">View Public Page</a>
+        <a class="btn" href="../" target="_blank" rel="noopener noreferrer">Public Page</a>
         <button type="button" class="btn btn-primary" id="refreshBtn">Refresh</button>
         <button type="button" class="btn" id="logoutBtn">Logout</button>
       </div>
@@ -503,7 +628,7 @@
     <nav class="tabs" aria-label="Admin sections">
       <button type="button" class="tab-btn active" data-tab="registrationsTab">Registrations</button>
       <button type="button" class="tab-btn" data-tab="settingsTab">Event Settings</button>
-      <button type="button" class="tab-btn" data-tab="shareTab">Share &amp; Security</button>
+      <button type="button" class="tab-btn" data-tab="shareTab">Share &amp; Reset Password</button>
     </nav>
 
     <section id="registrationsTab" class="tab-panel active">
@@ -515,7 +640,7 @@
               <option value="">All Places</option>
             </select>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="toolbar-right">
             <button type="button" class="btn btn-primary" id="addRegBtn">+ Add Entry</button>
             <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
           </div>
@@ -539,6 +664,10 @@
               <tr><td colspan="8" class="empty-state">Loading registrations...</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div id="regMobileCards" class="mobile-cards">
+          <div class="empty-state">Loading registrations...</div>
         </div>
       </div>
     </section>
@@ -610,7 +739,7 @@
       </div>
 
       <div class="panel-card">
-        <h2>Change Admin Password</h2>
+        <h2>Reset Admin Password</h2>
         <div id="pwAlert" class="alert"></div>
         <form id="pwForm" class="form-grid">
           <div class="field">
@@ -626,7 +755,7 @@
             <input type="password" id="confPw" minlength="6" required>
           </div>
           <div class="field field-full">
-            <button type="submit" class="btn btn-primary" id="changePwBtn">Update Password</button>
+            <button type="submit" class="btn btn-primary" id="changePwBtn">Reset Admin Password</button>
           </div>
         </form>
       </div>
@@ -668,6 +797,7 @@
       var setupBox = document.getElementById('setupBox');
       var loginAlert = document.getElementById('loginAlert');
       var loginForm = document.getElementById('loginForm');
+      var resetPanel = document.getElementById('resetPanel');
       var loginPwInput = document.getElementById('adminPasswordInput');
       var loginBtn = document.getElementById('loginBtn');
 
@@ -704,6 +834,78 @@
         loginPwInput.type = e.target.checked ? 'text' : 'password';
       });
 
+      document.getElementById('openResetPanelBtn').addEventListener('click', function () {
+        setAlert(loginAlert, '', '');
+        loginForm.style.display = 'none';
+        resetPanel.style.display = 'block';
+      });
+
+      document.getElementById('backToLoginBtn').addEventListener('click', function () {
+        setAlert(loginAlert, '', '');
+        resetPanel.style.display = 'none';
+        loginForm.style.display = 'block';
+      });
+
+      document.getElementById('sendResetCodeBtn').addEventListener('click', function () {
+        var btn = document.getElementById('sendResetCodeBtn');
+        setAlert(loginAlert, '', '');
+        btn.disabled = true;
+        btn.textContent = 'Sending code...';
+
+        apiPost({ action: 'adminRequestPasswordReset' })
+          .then(function (res) {
+            btn.disabled = false;
+            btn.textContent = 'Send 6-Digit Reset Code to Email';
+            if (res && res.ok) {
+              setAlert(loginAlert, 'success', res.message || 'Verification code sent.');
+              document.getElementById('resetCodeInput').focus();
+            } else {
+              setAlert(loginAlert, 'error', (res && res.message) || 'Could not send reset code.');
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Send 6-Digit Reset Code to Email';
+            setAlert(loginAlert, 'error', 'Network error.');
+          });
+      });
+
+      document.getElementById('completeResetForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = document.getElementById('resetCodeInput').value.trim();
+        var np = document.getElementById('resetNewPw').value.trim();
+        var cp = document.getElementById('resetConfPw').value.trim();
+
+        if (np !== cp) {
+          setAlert(loginAlert, 'error', 'Passwords do not match.');
+          return;
+        }
+
+        var btn = document.getElementById('completeResetBtn');
+        btn.disabled = true;
+        btn.textContent = 'Resetting...';
+
+        apiPost({ action: 'adminCompletePasswordReset', code: code, newPassword: np })
+          .then(function (res) {
+            btn.disabled = false;
+            btn.textContent = 'Verify Code & Reset Password';
+            if (res && res.ok) {
+              document.getElementById('completeResetForm').reset();
+              resetPanel.style.display = 'none';
+              loginForm.style.display = 'block';
+              setupBox.classList.remove('visible');
+              setAlert(loginAlert, 'success', res.message);
+            } else {
+              setAlert(loginAlert, 'error', (res && res.message) || 'Reset failed.');
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Verify Code & Reset Password';
+            setAlert(loginAlert, 'error', 'Network error.');
+          });
+      });
+
       fetch(API_URL + '?action=adminStatus')
         .then(function (r) { return r.json(); })
         .then(function (res) { if (res && res.ok && res.configured === false) setupBox.classList.add('visible'); })
@@ -713,7 +915,7 @@
 
       loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        setAlert(loginAlert, 'error', '');
+        setAlert(loginAlert, '', '');
         loginBtn.disabled = true;
         loginBtn.textContent = 'Signing in...';
 
@@ -765,7 +967,7 @@
             state.registrations = res.registrations || [];
             renderStats();
             populatePlaceFilter();
-            renderTable();
+            renderRegistrations();
             populateSettingsForm();
           })
           .catch(function () { showToast('Failed to reach server.'); });
@@ -820,18 +1022,25 @@
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      function renderTable() {
+      function buildWaHref(r) {
+        var waNum = (r.whatsappNumber || r.contactNumber || '').replace(/\D/g, '');
+        if (waNum.length !== 10) return '';
+        return 'https://wa.me/91' + waNum + '?text=' + encodeURIComponent('അസ്സലാമു അലൈക്കും ' + r.name + ', അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ് (ID: ' + r.registrationId + ')');
+      }
+
+      function renderRegistrations() {
         var tbody = document.getElementById('regTableBody');
+        var mobileWrap = document.getElementById('regMobileCards');
         var list = getFilteredRegistrations();
+
         if (list.length === 0) {
           tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No registrations found.</td></tr>';
+          mobileWrap.innerHTML = '<div class="empty-state">No registrations found.</div>';
           return;
         }
+
         tbody.innerHTML = list.map(function (r) {
-          var waNum = (r.whatsappNumber || r.contactNumber || '').replace(/\D/g, '');
-          var waHref = waNum.length === 10
-            ? 'https://wa.me/91' + waNum + '?text=' + encodeURIComponent('അസ്സലാമു അലൈക്കും ' + r.name + ', അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ് (ID: ' + r.registrationId + ')')
-            : '#';
+          var waHref = buildWaHref(r);
           return '<tr>' +
             '<td><strong>' + escapeHtml(r.registrationId) + '</strong></td>' +
             '<td>' + escapeHtml(r.name) + '</td>' +
@@ -841,16 +1050,37 @@
             '<td>' + escapeHtml(r.place) + '</td>' +
             '<td>' + escapeHtml(r.timestamp) + '</td>' +
             '<td><div class="row-actions">' +
-              (waNum.length === 10 ? '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
+              (waHref ? '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
               '<button type="button" class="btn btn-sm" data-edit="' + r.rowNumber + '">Edit</button>' +
               '<button type="button" class="btn btn-danger btn-sm" data-del="' + r.rowNumber + '">Delete</button>' +
             '</div></td>' +
           '</tr>';
         }).join('');
+
+        mobileWrap.innerHTML = list.map(function (r) {
+          var waHref = buildWaHref(r);
+          return '<div class="reg-mobile-card">' +
+            '<div class="reg-mobile-head">' +
+              '<strong>' + escapeHtml(r.name) + '</strong>' +
+              '<span class="badge-open">' + escapeHtml(r.registrationId) + '</span>' +
+            '</div>' +
+            '<div class="reg-mobile-meta">' +
+              '<div><span>Phone</span>' + escapeHtml(r.contactNumber) + '</div>' +
+              '<div><span>WhatsApp</span>' + escapeHtml(r.whatsappNumber) + '</div>' +
+              '<div><span>DOB</span>' + escapeHtml(r.dob) + '</div>' +
+              '<div><span>Place</span>' + escapeHtml(r.place) + '</div>' +
+            '</div>' +
+            '<div class="row-actions">' +
+              (waHref ? '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
+              '<button type="button" class="btn btn-sm" data-edit="' + r.rowNumber + '">Edit</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" data-del="' + r.rowNumber + '">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
       }
 
-      document.getElementById('searchInput').addEventListener('input', renderTable);
-      document.getElementById('placeFilter').addEventListener('change', renderTable);
+      document.getElementById('searchInput').addEventListener('input', renderRegistrations);
+      document.getElementById('placeFilter').addEventListener('change', renderRegistrations);
 
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -915,10 +1145,7 @@
               setAlert(alertEl, 'error', (res && res.message) || 'Failed to update settings.');
             }
           })
-          .catch(function () {
-            btn.disabled = false;
-            setAlert(alertEl, 'error', 'Network error.');
-          });
+          .catch(function () { btn.disabled = false; setAlert(alertEl, 'error', 'Network error.'); });
       });
 
       document.getElementById('resetShareBtn').addEventListener('click', function () {
@@ -963,9 +1190,10 @@
             if (res && res.ok) {
               document.getElementById('pwForm').reset();
               setAlert(alertEl, 'success', res.message);
+              showToast('Admin password reset!');
             } else {
               if (res && res.unauthorized) return signOut(res.message);
-              setAlert(alertEl, 'error', (res && res.message) || 'Failed to change password.');
+              setAlert(alertEl, 'error', (res && res.message) || 'Failed to reset password.');
             }
           })
           .catch(function () { btn.disabled = false; setAlert(alertEl, 'error', 'Network error.'); });
@@ -1011,7 +1239,7 @@
       document.getElementById('closeModalBtn').addEventListener('click', closeModal);
       document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
 
-      document.getElementById('regTableBody').addEventListener('click', function (e) {
+      function handleRowActionClick(e) {
         var editRow = e.target.getAttribute('data-edit');
         var delRow = e.target.getAttribute('data-del');
         if (editRow) {
@@ -1028,7 +1256,10 @@
               else showToast((res && res.message) || 'Delete failed.');
             });
         }
-      });
+      }
+
+      document.getElementById('regTableBody').addEventListener('click', handleRowActionClick);
+      document.getElementById('regMobileCards').addEventListener('click', handleRowActionClick);
 
       document.getElementById('regModalForm').addEventListener('submit', function (e) {
         e.preventDefault();
