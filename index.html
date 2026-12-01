@@ -305,19 +305,116 @@
 
     .success-box {
       text-align: center;
-      padding: 10px 4px;
+      padding: 6px 2px;
     }
 
-    .success-id {
-      display: inline-block;
-      margin: 12px 0 16px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: #edf1ed;
-      border: 1px solid #dce4de;
+    .official-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #e8f3ee;
+      border: 1px solid #b8d8ca;
       color: #102f2b;
+      font-size: 12px;
       font-weight: bold;
-      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .success-check {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #102f2b;
+      color: #e5c88b;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 18px #102f2b28;
+    }
+
+    .success-id-card {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #102f2b;
+      color: #ffffff;
+      border: 1px solid #a88b53;
+    }
+
+    .success-id-card small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #e5c88b;
+      text-transform: uppercase;
+    }
+
+    .success-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .success-id-row strong {
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .mini-copy-btn {
+      width: auto;
+      margin: 0;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #e5c88b;
+      background: rgba(229, 200, 139, 0.14);
+      color: #e5c88b;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .receipt-card {
+      text-align: left;
+      border: 1px solid #dce4de;
+      border-radius: 12px;
+      background: #fafcfb;
+      padding: 6px 14px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .receipt-row:not(:last-child) {
+      border-bottom: 1px solid #e9eeea;
+    }
+
+    .receipt-row span { color: #5b6d68; }
+    .receipt-row strong { color: #18352f; text-align: right; word-break: break-word; }
+
+    .wa-preview-box {
+      text-align: left;
+      background: #edf5f0;
+      border: 1px dashed #93b8a6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #18352f;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
     }
 
     .btn-whatsapp {
@@ -330,6 +427,24 @@
       text-decoration: none;
       font-weight: bold;
       font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #102f2b;
+    }
+
+    .btn-whatsapp-soft {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      background: #e8f3ee;
+      border: 1px solid #b8d8ca;
+      color: #102f2b;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
       margin-top: 8px;
     }
 
@@ -447,11 +562,37 @@
       <!-- PAGE 3: Success Confirmation -->
       <div id="stepSuccess" class="step-view" aria-live="polite">
         <div class="success-box">
+          <div class="success-check" aria-hidden="true">✓</div>
+          <div class="official-badge">OFFICIAL CONFIRMATION • സ്ഥിരീകരിച്ചു</div>
           <h3>രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h3>
-          <div class="success-id">Registration ID: <span id="confirmRegId">AMW-2026-0001</span></div>
-          <div style="font-size:13px;color:#4a635d;margin-bottom:14px;" id="confirmSummary"></div>
-          <a id="shareWaBtn" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" href="#">
-            വാട്സ്ആപ്പിൽ പങ്കിടുക (Share on WhatsApp)
+
+          <div class="success-id-card">
+            <small>Registration ID</small>
+            <div class="success-id-row">
+              <strong id="confirmRegId">AMW-2026-0001</strong>
+              <button type="button" id="copyIdBtn" class="mini-copy-btn">Copy ID</button>
+            </div>
+          </div>
+
+          <div class="receipt-card">
+            <div class="receipt-row"><span>പേര്</span><strong id="recName">—</strong></div>
+            <div class="receipt-row"><span>ജനനത്തീയതി</span><strong id="recDob">—</strong></div>
+            <div class="receipt-row"><span>Contact</span><strong id="recContact">—</strong></div>
+            <div class="receipt-row"><span>WhatsApp</span><strong id="recWhatsapp">—</strong></div>
+            <div class="receipt-row"><span>സ്ഥലം</span><strong id="recPlace">—</strong></div>
+          </div>
+
+          <div class="wa-preview-box" id="waConfirmPreview"></div>
+
+          <a id="sendConfirmWaBtn" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" href="#">
+            വാട്സ്ആപ്പിൽ സ്ഥിരീകരണം അയക്കുക (Send on WhatsApp)
+          </a>
+          <a id="shareConfirmWaBtn" class="btn-whatsapp-soft" target="_blank" rel="noopener noreferrer" href="#">
+            മറ്റൊരു ചാറ്റിലേക്ക് ഫോർവേഡ് ചെയ്യുക (Forward on WhatsApp)
+          </a>
+          <button type="button" id="copyConfirmBtn" class="btn-outline">സ്ഥിരീകരണ സന്ദേശം പകർത്തുക (Copy Message)</button>
+          <a id="shareWaBtn" class="btn-whatsapp-soft" target="_blank" rel="noopener noreferrer" href="#">
+            സുഹൃത്തുക്കൾക്ക് ലിങ്ക് പങ്കിടുക (Share Registration Link)
           </a>
           <button type="button" id="registerAnotherBtn" class="btn-outline">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
           <button type="button" id="goHomeBtn" class="btn-outline">ഹോം പേജിലേക്ക്</button>
@@ -492,12 +633,34 @@
       var placeEl = document.getElementById('place');
       var sameCheck = document.getElementById('sameAsContact');
       var shareWaBtn = document.getElementById('shareWaBtn');
+      var sendConfirmWaBtn = document.getElementById('sendConfirmWaBtn');
+      var shareConfirmWaBtn = document.getElementById('shareConfirmWaBtn');
+      var copyConfirmBtn = document.getElementById('copyConfirmBtn');
+      var copyIdBtn = document.getElementById('copyIdBtn');
       var registerAnotherBtn = document.getElementById('registerAnotherBtn');
 
       var isSubmitting = false;
       var isRegistrationOpen = true;
+      var eventMeta = {
+        dateText: 'ഡിസംബർ 2026',
+        venueText: 'വയനാട് റിസോർട്ട്',
+        organizerText: 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി'
+      };
+      var lastConfirmText = '';
+      var lastRegId = '';
       var currentShareText =
         'المودة\nഅൽ മവദ്ദ — പ്രീ മാരിറ്റൽ കോഴ്സ്\n📅 ഡിസംബർ 2026 | 📍 വയനാട് റിസോർട്ട്\nകൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി\n\nരജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' + SHARE_URL;
+
+      function buildOfficialConfirmMessage(name, regId) {
+        return 'അസ്സലാമു അലൈക്കും വറഹ്മതുല്ലാഹി വബറകാത്തുഹു.\n\n' +
+          'പ്രിയ *' + name + '* ,\n\n' +
+          'അൽ മവദ്ദ പ്രീ-മാരിറ്റൽ കോഴ്സിലേക്കുള്ള താങ്കളുടെ രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തീകരിച്ചിരിക്കുന്നു.\n\n' +
+          '*Registration ID: ' + regId + '*\n\n' +
+          '📅 ' + eventMeta.dateText + '\n' +
+          '📍 ' + eventMeta.venueText + '\n' +
+          '🕌 ' + eventMeta.organizerText + '\n\n' +
+          'شكرا';
+      }
 
       function showStep(target, pushHash) {
         [stepIntro, stepForm, stepSuccess].forEach(function (el) {
@@ -548,9 +711,16 @@
           if (c.arabicTitle) document.getElementById('cfgArabic').textContent = c.arabicTitle;
           if (c.malayalamTitle) document.getElementById('cfgTitle').textContent = c.malayalamTitle;
           if (c.program) document.getElementById('cfgProgram').textContent = c.program;
-          if (c.dateText) document.getElementById('cfgDate').textContent = '📅 ' + c.dateText;
-          if (c.venueText) document.getElementById('cfgVenue').textContent = '📍 ' + c.venueText;
+          if (c.dateText) {
+            eventMeta.dateText = c.dateText;
+            document.getElementById('cfgDate').textContent = '📅 ' + c.dateText;
+          }
+          if (c.venueText) {
+            eventMeta.venueText = c.venueText;
+            document.getElementById('cfgVenue').textContent = '📍 ' + c.venueText;
+          }
           if (c.organizerText) {
+            eventMeta.organizerText = c.organizerText;
             document.getElementById('cfgOrganizer').textContent = c.organizerText;
             document.getElementById('footerOrganizer').textContent = c.organizerText;
           }
@@ -704,6 +874,24 @@
         nameEl.focus();
       });
 
+      copyConfirmBtn.addEventListener('click', function () {
+        if (!lastConfirmText || !navigator.clipboard) return;
+        navigator.clipboard.writeText(lastConfirmText).then(function () {
+          copyConfirmBtn.textContent = 'സന്ദേശം പകർത്തി ✓';
+          setTimeout(function () {
+            copyConfirmBtn.textContent = 'സ്ഥിരീകരണ സന്ദേശം പകർത്തുക (Copy Message)';
+          }, 2200);
+        });
+      });
+
+      copyIdBtn.addEventListener('click', function () {
+        if (!lastRegId || !navigator.clipboard) return;
+        navigator.clipboard.writeText(lastRegId).then(function () {
+          copyIdBtn.textContent = 'Copied ✓';
+          setTimeout(function () { copyIdBtn.textContent = 'Copy ID'; }, 2000);
+        });
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (isSubmitting) return;
@@ -744,8 +932,20 @@
               } catch (_) {}
 
               var p = res.participant || payload;
-              document.getElementById('confirmRegId').textContent = res.registrationId || 'AMW-2026';
-              document.getElementById('confirmSummary').textContent = p.name + ' • ' + p.contactNumber + ' • ' + p.place;
+              var regId = res.registrationId || 'AMW-2026';
+              lastRegId = regId;
+              lastConfirmText = buildOfficialConfirmMessage(p.name, regId);
+
+              document.getElementById('confirmRegId').textContent = regId;
+              document.getElementById('recName').textContent = p.name;
+              document.getElementById('recDob').textContent = p.dob;
+              document.getElementById('recContact').textContent = p.contactNumber;
+              document.getElementById('recWhatsapp').textContent = p.whatsappNumber;
+              document.getElementById('recPlace').textContent = p.place;
+              document.getElementById('waConfirmPreview').textContent = lastConfirmText;
+
+              sendConfirmWaBtn.href = 'https://wa.me/91' + p.whatsappNumber + '?text=' + encodeURIComponent(lastConfirmText);
+              shareConfirmWaBtn.href = 'https://wa.me/?text=' + encodeURIComponent(lastConfirmText);
               shareWaBtn.href = 'https://wa.me/?text=' + encodeURIComponent(currentShareText);
               showStep(stepSuccess, true);
             } else {

@@ -979,10 +979,22 @@
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function buildOfficialConfirmMessage(r) {
+        var c = state.config || {};
+        return 'അസ്സലാമു അലൈക്കും വറഹ്മതുല്ലാഹി വബറകാത്തുഹു.\n\n' +
+          'പ്രിയ *' + r.name + '* ,\n\n' +
+          'അൽ മവദ്ദ പ്രീ-മാരിറ്റൽ കോഴ്സിലേക്കുള്ള താങ്കളുടെ രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തീകരിച്ചിരിക്കുന്നു.\n\n' +
+          '*Registration ID: ' + r.registrationId + '*\n\n' +
+          '📅 ' + (c.dateText || 'ഡിസംബർ 2026') + '\n' +
+          '📍 ' + (c.venueText || 'വയനാട് റിസോർട്ട്') + '\n' +
+          '🕌 ' + (c.organizerText || 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി') + '\n\n' +
+          'شكرا';
+      }
+
       function buildWaHref(r) {
         var waNum = (r.whatsappNumber || r.contactNumber || '').replace(/\D/g, '');
         if (waNum.length !== 10) return '';
-        return 'https://wa.me/91' + waNum + '?text=' + encodeURIComponent('അസ്സലാമു അലൈക്കും ' + r.name + ', അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ് (ID: ' + r.registrationId + ')');
+        return 'https://wa.me/91' + waNum + '?text=' + encodeURIComponent(buildOfficialConfirmMessage(r));
       }
 
       function renderRegistrations() {
@@ -1008,6 +1020,7 @@
             '<td>' + escapeHtml(r.timestamp) + '</td>' +
             '<td><div class="row-actions">' +
               (waHref ? '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
+              '<button type="button" class="btn btn-sm" data-copy-msg="' + r.rowNumber + '">Copy Msg</button>' +
               '<button type="button" class="btn btn-sm" data-edit="' + r.rowNumber + '">Edit</button>' +
               '<button type="button" class="btn btn-danger btn-sm" data-del="' + r.rowNumber + '">Delete</button>' +
             '</div></td>' +
@@ -1029,6 +1042,7 @@
             '</div>' +
             '<div class="row-actions">' +
               (waHref ? '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
+              '<button type="button" class="btn btn-sm" data-copy-msg="' + r.rowNumber + '">Copy Msg</button>' +
               '<button type="button" class="btn btn-sm" data-edit="' + r.rowNumber + '">Edit</button>' +
               '<button type="button" class="btn btn-danger btn-sm" data-del="' + r.rowNumber + '">Delete</button>' +
             '</div>' +
@@ -1236,9 +1250,17 @@
       function handleRowActionClick(e) {
         var btn = e.target.closest('button');
         if (!btn) return;
+        var copyRow = btn.getAttribute('data-copy-msg');
         var editRow = btn.getAttribute('data-edit');
         var delRow = btn.getAttribute('data-del');
-        if (editRow) {
+        if (copyRow) {
+          var item = state.registrations.find(function (r) { return String(r.rowNumber) === String(copyRow); });
+          if (item && navigator.clipboard) {
+            navigator.clipboard.writeText(buildOfficialConfirmMessage(item)).then(function () {
+              showToast('Confirmation message copied for ' + item.name);
+            });
+          }
+        } else if (editRow) {
           var found = state.registrations.find(function (r) { return String(r.rowNumber) === String(editRow); });
           if (found) openModal(found);
         } else if (delRow) {
