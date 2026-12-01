@@ -1,12 +1,12 @@
 {
   "name": "അൽ മവദ്ദ | പ്രീ മാരിറ്റൽ കോഴ്സ്",
-  "short_name": "Al Mawadda",
-  "description": "ഡിസംബർ 2026 | വയനാട് റിസോർട്ട് | കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി",
+  "short_name": "അൽ മവദ്ദ",
+  "description": "2026 ഡിസംബർ | വയനാട് റിസോർട്ട് | കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F2E9",
-  "theme_color": "#103B30",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
   "lang": "ml",
   "icons": [
     {

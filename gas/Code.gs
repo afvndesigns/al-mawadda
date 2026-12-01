@@ -15,20 +15,19 @@ var SESSION_TTL_SECONDS = 7200; // 2 hours
 var MAX_LOGIN_ATTEMPTS = 5;
 
 var DEFAULT_CONFIG = {
-  arabicTitle: 'المَوَدَّة',
   malayalamTitle: 'അൽ മവദ്ദ',
   englishTitle: 'Al Mawadda',
   program: 'പ്രീ മാരിറ്റൽ കോഴ്സ്',
-  programSub: 'Pre-Marital Course',
-  dateText: 'ഡിസംബർ 2026',
+  dateText: '2026 ഡിസംബർ',
   venueText: 'വയനാട് റിസോർട്ട്',
   organizerText: 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി',
+  contactPhoneText: '+91 XXXXX XXXXX',
   noticeText: '',
   isOpen: true,
-  closedMessage: 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു. / Registration is currently closed.',
+  closedMessage: 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു.',
   shareMessage:
-    'അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ്\n' +
-    'ഡിസംബർ 2026 • വയനാട് റിസോർട്ട്\n' +
+    'അൽ മവദ്ദ — പ്രീ മാരിറ്റൽ കോഴ്സ്\n' +
+    '2026 ഡിസംബർ • വയനാട് റിസോർട്ട്\n' +
     'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി\n\n' +
     'രജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' +
     PUBLIC_PORTAL_URL
