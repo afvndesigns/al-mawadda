@@ -14,7 +14,7 @@ jobs:
 
       - name: Verify required files exist
         run: |
-          for f in index.html admin/index.html preview.jpg favicon.ico favicon.svg manifest.webmanifest gas/Code.gs gas/appsscript.json .clasp.json; do
+          for f in index.html admin/index.html preview.jpg logo.jpg manifest.webmanifest gas/Code.gs gas/appsscript.json .clasp.json; do
             test -f "$f"
           done
 

@@ -1,16 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ml">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Panel — അൽ മവദ്ദ</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0F766E">
+  <meta name="theme-color" content="#102f2b">
 
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/jpeg" href="../logo.jpg">
+  <link rel="apple-touch-icon" href="../logo.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,47 +16,37 @@
 
   <style>
     :root {
-      --accent: #0F766E;
-      --accent-hover: #0D645D;
-      --accent-soft: #F0FDFA;
-      --accent-border: #99F6E4;
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --heading: #111827;
-      --text: #1F2937;
-      --muted: #4B5563;
-      --subtle: #6B7280;
-      --border: #E2E8F0;
-      --error: #B91C1C;
-      --error-bg: #FEF2F2;
-      --error-border: #FECACA;
-      --success: #0F766E;
-      --success-bg: #F0FDFA;
-      --radius: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05), 0 14px 32px rgba(15, 23, 42, 0.04);
+      --bg: #edf1ed;
+      --surface: #ffffff;
+      --primary: #102f2b;
+      --btn: #173e35;
+      --gold: #e5c88b;
+      --gold-border: #a88b53;
+      --text: #18352f;
+      --muted: #5b6d68;
+      --border: #dce4de;
+      --soft: #f5f7f4;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --success: #15624a;
+      --success-bg: #ecfdf5;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Manjari', 'Noto Sans Malayalam', sans-serif;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    h1, h2, h3 {
-      font-family: "Manjari", "Noto Sans Malayalam", sans-serif;
-      color: var(--heading);
-      margin: 0;
-    }
+    h1, h2, h3 { margin: 0; color: var(--text); }
 
-    /* Login & Reset Shell */
     .login-shell {
       min-height: 100vh;
       display: grid;
@@ -67,68 +55,55 @@
     }
 
     .login-card {
-      width: min(100%, 430px);
+      width: min(100%, 440px);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      padding: clamp(22px, 5vw, 30px) clamp(18px, 4vw, 26px);
-      animation: fadeIn 0.3s ease-out both;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px #18352f15;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .login-head {
+    .login-header {
+      background: var(--primary);
+      color: #ffffff;
       text-align: center;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
     }
 
-    .login-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
+    .login-header img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 10px;
     }
 
-    .login-head h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    .login-head p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .login-header h1 { color: var(--gold); font-size: 26px; margin-bottom: 4px; }
+    .login-header p { margin: 0; font-size: 13px; color: #ffffff; opacity: 0.9; }
+
+    .login-body { padding: 24px 22px; }
 
     .setup-box {
       display: none;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 12px 14px;
-      border-radius: var(--radius);
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      color: #78350F;
-      font-size: 0.84rem;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 13px;
     }
 
     .setup-box.visible { display: block; }
-    .setup-box code {
-      background: rgba(15, 23, 42, 0.07);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
+    .setup-box code { background: rgba(16, 47, 43, 0.08); padding: 1px 5px; border-radius: 4px; }
 
     .link-btn {
       background: none;
       border: none;
       padding: 0;
-      color: var(--accent);
+      color: var(--btn);
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: bold;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -138,25 +113,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin: 12px 0 18px;
     }
 
-    /* Admin App Layout */
+    /* Admin App */
     .admin-app {
       display: none;
       max-width: 1120px;
       margin: 0 auto;
-      padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 20px) 48px;
+      padding: 16px 14px 48px;
     }
 
-    .admin-app.visible { display: block; animation: fadeIn 0.3s ease-out both; }
+    .admin-app.visible { display: block; }
 
     .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 16px;
       padding: 16px 18px;
+      box-shadow: 0 10px 28px #18352f15;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -165,8 +140,21 @@
       margin-bottom: 16px;
     }
 
-    .topbar-brand h1 { font-size: 1.2rem; }
-    .topbar-brand span { font-size: 0.82rem; color: var(--muted); }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .topbar-brand h1 { color: var(--gold); font-size: 20px; line-height: 1.2; }
+    .topbar-brand span { font-size: 12px; color: #e2ece8; }
 
     .topbar-actions {
       display: flex;
@@ -180,37 +168,24 @@
       justify-content: center;
       gap: 6px;
       min-height: 40px;
-      padding: 8px 14px;
-      border-radius: var(--radius);
+      padding: 9px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--heading);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .btn:hover:not(:disabled) { background: var(--bg); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-
-    .btn-danger {
-      background: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error);
-    }
-
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--btn); border-color: var(--btn); color: #ffffff; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--primary); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); border-color: rgba(229, 200, 139, 0.4); color: #ffffff; }
+    .btn-danger { background: var(--error-bg); border-color: var(--error-border); color: var(--error); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 13px; }
 
     .stats-grid {
       display: grid;
@@ -221,47 +196,32 @@
 
     .stat-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 4px 16px #18352f0d;
     }
 
-    .stat-card small {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--subtle);
-    }
-
-    .stat-card strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 1.45rem;
-      color: var(--heading);
-      font-variant-numeric: tabular-nums;
-    }
+    .stat-card small { display: block; font-size: 12px; color: var(--muted); font-weight: bold; }
+    .stat-card strong { display: block; margin-top: 4px; font-size: 24px; color: var(--primary); }
 
     .badge-open {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: bold;
+      background: var(--success-bg);
+      color: var(--success);
     }
 
     .badge-closed {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: bold;
       background: var(--error-bg);
       color: var(--error);
-      border: 1px solid var(--error-border);
     }
 
     .tabs {
@@ -273,36 +233,35 @@
 
     .tab-btn {
       min-height: 42px;
-      padding: 8px 16px;
-      border-radius: var(--radius);
+      padding: 9px 16px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--gold);
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.24s ease-out both; }
+    .tab-panel.active { display: block; }
 
     .panel-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      padding: clamp(16px, 3vw, 22px);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px #18352f0d;
       margin-bottom: 16px;
     }
 
-    .panel-card h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .panel-card h2 { font-size: 19px; margin-bottom: 14px; }
 
     .toolbar {
       display: flex;
@@ -313,19 +272,10 @@
       margin-bottom: 14px;
     }
 
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex: 1;
-      min-width: 240px;
-    }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 220px; }
+    .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .toolbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: var(--text); }
 
     input[type="text"],
     input[type="password"],
@@ -334,25 +284,25 @@
     select,
     textarea {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
+      padding: 12px 13px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      color: var(--heading);
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
       font-family: inherit;
-      font-size: 0.94rem;
+      background: #fafcfb;
+      color: var(--text);
     }
 
     textarea { min-height: 120px; }
 
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 3px #a88b5318;
+      background: #ffffff;
     }
 
-    .search-input { max-width: 290px; }
+    .search-input { max-width: 280px; }
     .filter-select { max-width: 190px; }
 
     .form-grid {
@@ -361,30 +311,28 @@
       gap: 14px;
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.85rem; font-weight: 600; color: var(--heading); }
     .field-full { grid-column: 1 / -1; }
 
-    /* Desktop Table + Mobile Cards */
+    /* Table & Mobile Cards */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 12px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 780px;
-      font-size: 0.88rem;
+      font-size: 14px;
     }
 
     th {
       text-align: left;
       padding: 11px 12px;
-      background: var(--bg);
-      color: var(--heading);
-      font-weight: 600;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: bold;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -397,16 +345,16 @@
 
     tr:last-child td { border-bottom: none; }
 
-    .row-actions { display: flex; gap: 6px; white-space: nowrap; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); }
 
     .mobile-cards { display: none; gap: 12px; }
 
     .reg-mobile-card {
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 12px;
       padding: 14px;
-      background: var(--bg);
+      background: #fafcfb;
     }
 
     .reg-mobile-head {
@@ -422,25 +370,24 @@
     .reg-mobile-meta {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
+      gap: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
     }
 
-    .reg-mobile-meta span { color: var(--subtle); display: block; font-size: 0.75rem; }
+    .reg-mobile-meta span { color: var(--muted); display: block; font-size: 11px; }
 
     .alert {
       display: none;
-      padding: 10px 14px;
-      border-radius: var(--radius);
+      padding: 11px 13px;
+      border-radius: 10px;
       margin-bottom: 14px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 13px;
     }
 
     .alert.visible { display: block; }
     .alert.error { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error); }
-    .alert.success { background: var(--success-bg); border: 1px solid var(--accent-border); color: var(--success); }
+    .alert.success { background: var(--success-bg); border: 1px solid #a7f3d0; color: var(--success); }
 
     .toast {
       position: fixed;
@@ -448,13 +395,14 @@
       bottom: 16px;
       z-index: 999;
       padding: 11px 16px;
-      border-radius: var(--radius);
-      background: var(--heading);
-      color: #FFFFFF;
-      font-size: 0.86rem;
-      font-weight: 500;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      border-left: 4px solid var(--gold);
+      font-size: 13px;
+      font-weight: bold;
       display: none;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
     }
 
     .toast.visible { display: block; }
@@ -463,7 +411,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(16, 47, 43, 0.52);
       display: none;
       place-items: center;
       padding: 16px;
@@ -476,10 +424,9 @@
       max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
     }
 
     .modal-head {
@@ -496,25 +443,21 @@
       margin-top: 16px;
     }
 
-    .share-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
     .toggle-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg);
+      padding: 11px 12px;
+      background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 10px;
       cursor: pointer;
+      margin: 0;
     }
 
-    .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--btn); }
 
     @media (max-width: 768px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -523,83 +466,78 @@
       .search-input, .filter-select { max-width: none; }
       .topbar-actions, .toolbar-right { width: 100%; }
       .topbar-actions .btn, .toolbar-right .btn { flex: 1; }
-      .tabs .tab-btn { flex: 1; text-align: center; }
+      .tabs .tab-btn { flex: 1; text-align: center; font-size: 13px; padding: 9px 10px; }
     }
 
     @media (max-width: 460px) {
       .reg-mobile-meta { grid-template-columns: 1fr; }
       .share-actions .btn { width: 100%; }
+      .panel-card { padding: 16px 14px; }
     }
   </style>
 </head>
 <body>
-  <!-- LOGIN & PASSWORD RESET SHELL -->
+  <!-- LOGIN & PASSWORD RESET -->
   <section id="loginShell" class="login-shell">
     <div class="login-card">
-      <div class="login-head">
-        <div class="login-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
+      <div class="login-header">
+        <img src="../logo.jpg" alt="AFVN Designs Logo">
         <h1>അൽ മവദ്ദ — Admin</h1>
         <p>കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി</p>
       </div>
 
-      <div id="setupBox" class="setup-box">
-        <strong>Admin Password Not Set Yet</strong><br>
-        Open Apps Script → <em>Project Settings → Script Properties</em> and add <code>ADMIN_PASSWORD</code>, or use <strong>Reset Password</strong> below once email permissions are authorized.
-      </div>
-
-      <div id="loginAlert" class="alert" role="alert"></div>
-
-      <!-- Sign In Form -->
-      <form id="loginForm">
-        <div class="field" style="margin-bottom: 12px;">
-          <label for="adminPasswordInput">Password</label>
-          <input type="password" id="adminPasswordInput" autocomplete="current-password" placeholder="Enter admin password" required>
+      <div class="login-body">
+        <div id="setupBox" class="setup-box">
+          <strong>Admin Password Not Set Yet</strong><br>
+          Open Apps Script → <em>Project Settings → Script Properties</em> and add <code>ADMIN_PASSWORD</code>, or use <strong>Reset Password</strong> below once email permissions are authorized.
         </div>
-        <div class="login-meta-row">
-          <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--muted);cursor:pointer;">
-            <input type="checkbox" id="showLoginPw"> Show password
-          </label>
-          <button type="button" class="link-btn" id="openResetPanelBtn">Reset Password?</button>
-        </div>
-        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;min-height:46px;">Sign In</button>
-      </form>
 
-      <!-- Forgot / Reset Password Panel -->
-      <div id="resetPanel" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <strong style="font-size:0.96rem;color:var(--heading);">Reset Admin Password</strong>
-          <button type="button" class="link-btn" id="backToLoginBtn">← Back to Sign In</button>
-        </div>
-        <p style="margin:0 0 14px;font-size:0.85rem;color:var(--muted);">
-          Request a 6-digit verification code sent to the Apps Script owner email, then enter the code and your new password.
-        </p>
+        <div id="loginAlert" class="alert" role="alert"></div>
 
-        <button type="button" class="btn" id="sendResetCodeBtn" style="width:100%;margin-bottom:14px;">
-          Send 6-Digit Reset Code to Email
-        </button>
-
-        <form id="completeResetForm">
-          <div class="field" style="margin-bottom:12px;">
-            <label for="resetCodeInput">6-Digit Verification Code</label>
-            <input type="text" id="resetCodeInput" inputmode="numeric" maxlength="6" placeholder="000000" required>
+        <form id="loginForm">
+          <div>
+            <label for="adminPasswordInput">Password</label>
+            <input type="password" id="adminPasswordInput" autocomplete="current-password" placeholder="Enter admin password" required>
           </div>
-          <div class="field" style="margin-bottom:12px;">
-            <label for="resetNewPw">New Password (min 6 chars)</label>
-            <input type="password" id="resetNewPw" minlength="6" placeholder="Enter new password" required>
+          <div class="login-meta-row">
+            <label style="display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:normal;font-size:13px;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="showLoginPw"> Show password
+            </label>
+            <button type="button" class="link-btn" id="openResetPanelBtn">Reset Password?</button>
           </div>
-          <div class="field" style="margin-bottom:16px;">
-            <label for="resetConfPw">Confirm New Password</label>
-            <input type="password" id="resetConfPw" minlength="6" placeholder="Confirm new password" required>
-          </div>
-          <button type="submit" class="btn btn-primary" id="completeResetBtn" style="width:100%;min-height:46px;">
-            Verify Code &amp; Reset Password
-          </button>
+          <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;min-height:46px;">Sign In</button>
         </form>
+
+        <div id="resetPanel" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>Reset Admin Password</strong>
+            <button type="button" class="link-btn" id="backToLoginBtn">← Back</button>
+          </div>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+            Send a 6-digit reset code to the Apps Script owner email, then enter the code and your new password.
+          </p>
+          <button type="button" class="btn" id="sendResetCodeBtn" style="width:100%;margin-bottom:14px;">
+            Send 6-Digit Reset Code to Email
+          </button>
+
+          <form id="completeResetForm">
+            <div style="margin-bottom:12px;">
+              <label for="resetCodeInput">6-Digit Code</label>
+              <input type="text" id="resetCodeInput" inputmode="numeric" maxlength="6" placeholder="000000" required>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label for="resetNewPw">New Password (min 6 chars)</label>
+              <input type="password" id="resetNewPw" minlength="6" placeholder="Enter new password" required>
+            </div>
+            <div style="margin-bottom:16px;">
+              <label for="resetConfPw">Confirm New Password</label>
+              <input type="password" id="resetConfPw" minlength="6" placeholder="Confirm new password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" id="completeResetBtn" style="width:100%;min-height:46px;">
+              Verify Code &amp; Reset Password
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -608,13 +546,16 @@
   <main id="adminApp" class="admin-app">
     <header class="topbar">
       <div class="topbar-brand">
-        <h1>അൽ മവദ്ദ — Admin Panel</h1>
-        <span>Registrations, Event Details, Sharing &amp; Password Reset</span>
+        <img src="../logo.jpg" alt="AFVN Designs">
+        <div>
+          <h1>അൽ മവദ്ദ — Admin</h1>
+          <span>Manage Registrations, Settings &amp; Sharing</span>
+        </div>
       </div>
       <div class="topbar-actions">
-        <a class="btn" href="../" target="_blank" rel="noopener noreferrer">Public Page</a>
-        <button type="button" class="btn btn-primary" id="refreshBtn">Refresh</button>
-        <button type="button" class="btn" id="logoutBtn">Logout</button>
+        <a class="btn btn-ghost" href="../" target="_blank" rel="noopener noreferrer">Public Form</a>
+        <button type="button" class="btn btn-gold" id="refreshBtn">Refresh</button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
       </div>
     </header>
 
@@ -677,45 +618,49 @@
         <h2>Event Details</h2>
         <div id="settingsAlert" class="alert"></div>
         <form id="settingsForm" class="form-grid">
-          <div class="field">
-            <label for="setMalayalamTitle">Title</label>
+          <div>
+            <label for="setArabicTitle">Arabic Title</label>
+            <input type="text" id="setArabicTitle" required>
+          </div>
+          <div>
+            <label for="setMalayalamTitle">Malayalam Title</label>
             <input type="text" id="setMalayalamTitle" required>
           </div>
-          <div class="field">
-            <label for="setProgram">Subtitle</label>
+          <div>
+            <label for="setProgram">Subtitle / Program</label>
             <input type="text" id="setProgram" required>
           </div>
-          <div class="field">
+          <div>
             <label for="setDateText">Date</label>
             <input type="text" id="setDateText" required>
           </div>
-          <div class="field">
+          <div>
             <label for="setVenueText">Venue</label>
             <input type="text" id="setVenueText" required>
           </div>
-          <div class="field field-full">
+          <div>
+            <label for="setContactPhone">Footer Contact (optional)</label>
+            <input type="text" id="setContactPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="field-full">
             <label for="setOrganizerText">Organizer</label>
             <input type="text" id="setOrganizerText" required>
           </div>
-          <div class="field">
-            <label for="setContactPhone">Footer Contact Number</label>
-            <input type="text" id="setContactPhone" placeholder="+91 XXXXX XXXXX">
-          </div>
-          <div class="field">
+          <div class="field-full">
             <label for="setNoticeText">Optional Notice Banner</label>
             <input type="text" id="setNoticeText" placeholder="Leave empty to hide">
           </div>
-          <div class="field field-full">
+          <div class="field-full">
             <label class="toggle-row" for="setIsOpen">
               <input type="checkbox" id="setIsOpen">
               <span>Registration Open</span>
             </label>
           </div>
-          <div class="field field-full">
+          <div class="field-full">
             <label for="setClosedMessage">Closed Message</label>
             <input type="text" id="setClosedMessage">
           </div>
-          <div class="field field-full">
+          <div class="field-full">
             <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
           </div>
         </form>
@@ -725,7 +670,7 @@
     <section id="shareTab" class="tab-panel">
       <div class="panel-card">
         <h2>Share Directly — WhatsApp &amp; Anywhere</h2>
-        <div class="field">
+        <div>
           <label for="shareMessageBox">Message</label>
           <textarea id="shareMessageBox" rows="6"></textarea>
         </div>
@@ -733,7 +678,7 @@
           <button type="button" class="btn btn-primary" id="shareWaBtn">Share to WhatsApp</button>
           <button type="button" class="btn" id="shareNativeBtn">Share Anywhere</button>
           <button type="button" class="btn" id="copyMsgBtn">Copy Message</button>
-          <button type="button" class="btn" id="copyLinkBtn">Copy Public Link</button>
+          <button type="button" class="btn" id="copyLinkBtn">Copy Link</button>
           <button type="button" class="btn" id="resetShareBtn">Build From Event Details</button>
         </div>
       </div>
@@ -742,19 +687,19 @@
         <h2>Reset Admin Password</h2>
         <div id="pwAlert" class="alert"></div>
         <form id="pwForm" class="form-grid">
-          <div class="field">
+          <div>
             <label for="curPw">Current Password</label>
             <input type="password" id="curPw" required>
           </div>
-          <div class="field">
+          <div>
             <label for="newPw">New Password (min 6 chars)</label>
             <input type="password" id="newPw" minlength="6" required>
           </div>
-          <div class="field">
+          <div>
             <label for="confPw">Confirm New Password</label>
             <input type="password" id="confPw" minlength="6" required>
           </div>
-          <div class="field field-full">
+          <div class="field-full">
             <button type="submit" class="btn btn-primary" id="changePwBtn">Reset Admin Password</button>
           </div>
         </form>
@@ -762,6 +707,7 @@
     </section>
   </main>
 
+  <!-- ADD / EDIT MODAL -->
   <div id="regModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -771,16 +717,31 @@
       <div id="modalAlert" class="alert error"></div>
       <form id="regModalForm" class="form-grid" style="grid-template-columns:1fr;">
         <input type="hidden" id="editRowNumber">
-        <div class="field"><label for="editName">Name</label><input type="text" id="editName" required></div>
-        <div class="field"><label for="editDob">Date of Birth</label><input type="date" id="editDob" min="1920-01-01" required></div>
-        <div class="field"><label for="editContact">Contact Number</label><input type="tel" id="editContact" maxlength="14" required></div>
-        <div class="field"><label for="editWhatsapp">WhatsApp Number</label><input type="tel" id="editWhatsapp" maxlength="14" required></div>
-        <div class="field"><label for="editPlace">Place</label><input type="text" id="editPlace" required></div>
+        <div><label for="editName">Name</label><input type="text" id="editName" required></div>
+        <div><label for="editDob">Date of Birth</label><input type="date" id="editDob" min="1920-01-01" required></div>
+        <div><label for="editContact">Contact Number</label><input type="tel" id="editContact" maxlength="14" required></div>
+        <div><label for="editWhatsapp">WhatsApp Number</label><input type="tel" id="editWhatsapp" maxlength="14" required></div>
+        <div><label for="editPlace">Place</label><input type="text" id="editPlace" required></div>
         <div class="modal-actions">
           <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
           <button type="submit" class="btn btn-primary" id="saveRegModalBtn">Save</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 id="deleteModalTitle">Delete Entry</h3>
+        <button type="button" class="btn btn-sm" id="closeDeleteBtn">✕</button>
+      </div>
+      <p id="deleteModalText" style="margin:0 0 18px;font-size:14px;color:var(--muted);"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Entry</button>
+      </div>
     </div>
   </div>
 
@@ -801,7 +762,7 @@
       var loginPwInput = document.getElementById('adminPasswordInput');
       var loginBtn = document.getElementById('loginBtn');
 
-      var state = { token: sessionStorage.getItem(TOKEN_KEY) || '', config: null, registrations: [] };
+      var state = { token: sessionStorage.getItem(TOKEN_KEY) || '', config: null, registrations: [], deleteRow: 0 };
 
       function showToast(msg) {
         var t = document.getElementById('toast');
@@ -875,11 +836,7 @@
         var code = document.getElementById('resetCodeInput').value.trim();
         var np = document.getElementById('resetNewPw').value.trim();
         var cp = document.getElementById('resetConfPw').value.trim();
-
-        if (np !== cp) {
-          setAlert(loginAlert, 'error', 'Passwords do not match.');
-          return;
-        }
+        if (np !== cp) { setAlert(loginAlert, 'error', 'Passwords do not match.'); return; }
 
         var btn = document.getElementById('completeResetBtn');
         btn.disabled = true;
@@ -1092,14 +1049,16 @@
       });
 
       function buildShareMessageFromConfig(c) {
-        return (c.malayalamTitle || 'അൽ മവദ്ദ') + ' — ' + (c.program || 'പ്രീ മാരിറ്റൽ കോഴ്സ്') + '\n' +
-          (c.dateText || '2026 ഡിസംബർ') + ' • ' + (c.venueText || 'വയനാട് റിസോർട്ട്') + '\n' +
+        return (c.arabicTitle || 'المودة') + '\n' +
+          (c.malayalamTitle || 'അൽ മവദ്ദ') + ' — ' + (c.program || 'പ്രീ മാരിറ്റൽ കോഴ്സ്') + '\n' +
+          '📅 ' + (c.dateText || 'ഡിസംബർ 2026') + ' | 📍 ' + (c.venueText || 'വയനാട് റിസോർട്ട്') + '\n' +
           (c.organizerText || 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി') + '\n\n' +
-          'രജിസ്ട്രേഷനായി ലിങ്ക് തുറക്കുക:\n' + PUBLIC_URL;
+          'രജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' + PUBLIC_URL;
       }
 
       function populateSettingsForm() {
         var c = state.config || {};
+        document.getElementById('setArabicTitle').value = c.arabicTitle || 'المودة';
         document.getElementById('setMalayalamTitle').value = c.malayalamTitle || '';
         document.getElementById('setProgram').value = c.program || '';
         document.getElementById('setDateText').value = c.dateText || '';
@@ -1120,6 +1079,7 @@
         btn.disabled = true;
 
         var updatedConfig = {
+          arabicTitle: document.getElementById('setArabicTitle').value.trim(),
           malayalamTitle: document.getElementById('setMalayalamTitle').value.trim(),
           program: document.getElementById('setProgram').value.trim(),
           dateText: document.getElementById('setDateText').value.trim(),
@@ -1218,8 +1178,11 @@
         URL.revokeObjectURL(url);
       });
 
+      // Edit & Add Modal
       var modal = document.getElementById('regModal');
       var modalAlert = document.getElementById('modalAlert');
+      var deleteModal = document.getElementById('deleteModal');
+      var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
 
       function openModal(reg) {
         setAlert(modalAlert, '', '');
@@ -1235,26 +1198,52 @@
 
       function closeModal() { modal.classList.remove('visible'); }
 
+      function openDeleteModal(reg, rowNum) {
+        state.deleteRow = Number(rowNum);
+        document.getElementById('deleteModalText').textContent = reg
+          ? 'Delete registration for ' + reg.name + ' (' + reg.registrationId + ')? This removes the row from Google Sheets.'
+          : 'Delete row ' + rowNum + ' from Google Sheets?';
+        confirmDeleteBtn.disabled = false;
+        confirmDeleteBtn.textContent = 'Delete Entry';
+        deleteModal.classList.add('visible');
+      }
+
+      function closeDeleteModal() {
+        state.deleteRow = 0;
+        deleteModal.classList.remove('visible');
+      }
+
       document.getElementById('addRegBtn').addEventListener('click', function () { openModal(null); });
       document.getElementById('closeModalBtn').addEventListener('click', closeModal);
       document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      document.getElementById('closeDeleteBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+
+      confirmDeleteBtn.addEventListener('click', function () {
+        if (!state.deleteRow) return;
+        confirmDeleteBtn.disabled = true;
+        confirmDeleteBtn.textContent = 'Deleting...';
+        apiPost({ action: 'adminDeleteRegistration', token: state.token, rowNumber: state.deleteRow })
+          .then(function (res) {
+            closeDeleteModal();
+            if (res && res.ok) { showToast('Entry deleted.'); loadDashboard(); }
+            else if (res && res.unauthorized) signOut(res.message);
+            else showToast((res && res.message) || 'Delete failed.');
+          })
+          .catch(function () { closeDeleteModal(); showToast('Network error.'); });
+      });
 
       function handleRowActionClick(e) {
-        var editRow = e.target.getAttribute('data-edit');
-        var delRow = e.target.getAttribute('data-del');
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var editRow = btn.getAttribute('data-edit');
+        var delRow = btn.getAttribute('data-del');
         if (editRow) {
           var found = state.registrations.find(function (r) { return String(r.rowNumber) === String(editRow); });
           if (found) openModal(found);
         } else if (delRow) {
           var target = state.registrations.find(function (r) { return String(r.rowNumber) === String(delRow); });
-          var label = target ? (target.name + ' (' + target.registrationId + ')') : ('row ' + delRow);
-          if (!confirm('Delete registration for ' + label + '?')) return;
-          apiPost({ action: 'adminDeleteRegistration', token: state.token, rowNumber: Number(delRow) })
-            .then(function (res) {
-              if (res && res.ok) { showToast('Deleted.'); loadDashboard(); }
-              else if (res && res.unauthorized) signOut(res.message);
-              else showToast((res && res.message) || 'Delete failed.');
-            });
+          openDeleteModal(target, delRow);
         }
       }
 
