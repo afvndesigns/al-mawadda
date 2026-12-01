@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="Al Mawadda Logo">
+  <defs>
+    <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#174A3B"/>
+      <stop offset="100%" stop-color="#103B30"/>
+    </linearGradient>
+    <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1DCA8"/>
+      <stop offset="52%" stop-color="#D7B56D"/>
+      <stop offset="100%" stop-color="#B68C3D"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem Badge -->
+  <g transform="translate(12,12)">
+    <rect x="2" y="2" width="92" height="92" rx="22" fill="url(#lgBg)" stroke="url(#lgGold)" stroke-width="2.8"/>
+    <rect x="23" y="23" width="50" height="50" rx="4" fill="none" stroke="url(#lgGold)" stroke-width="3.2"/>
+    <rect x="23" y="23" width="50" height="50" rx="4" transform="rotate(45 48 48)" fill="none" stroke="url(#lgGold)" stroke-width="3.2"/>
+    <path d="M48 27 C57 35 61 42 61 52 C61 59.5 55.2 65 48 65 C40.8 65 35 59.5 35 52 C35 42 39 35 48 27 Z" fill="#103B30" stroke="url(#lgGold)" stroke-width="2.2"/>
+    <path d="M51.5 40.5 A8.5 8.5 0 1 0 51.5 56.5 A6.7 6.7 0 1 1 51.5 40.5 Z" fill="url(#lgGold)"/>
+    <circle cx="54.2" cy="48.5" r="2.3" fill="#F1DCA8"/>
+  </g>
+  <!-- Typography -->
+  <text x="124" y="44" font-family="'Amiri', Georgia, serif" font-size="28" font-weight="700" fill="#D7B56D">المَوَدَّة</text>
+  <text x="124" y="75" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="24" font-weight="700" fill="#103B30">അൽ മവദ്ദ</text>
+  <text x="124" y="99" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="2.4" fill="#174A3B">AL MAWADDA • PRE-MARITAL COURSE</text>
+</svg>

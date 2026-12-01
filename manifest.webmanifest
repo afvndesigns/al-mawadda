@@ -1,0 +1,25 @@
+{
+  "name": "അൽ മവദ്ദ | പ്രീ മാരിറ്റൽ കോഴ്സ്",
+  "short_name": "Al Mawadda",
+  "description": "ഡിസംബർ 2026 | വയനാട് റിസോർട്ട് | കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F2E9",
+  "theme_color": "#103B30",
+  "lang": "ml",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

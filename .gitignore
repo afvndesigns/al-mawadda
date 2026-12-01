@@ -1,0 +1,21 @@
+# Secrets & OAuth credentials — NEVER commit
+.clasprc.json
+*.env
+.env.*
+credentials.json
+service-account*.json
+client_secret*.json
+
+# Personal data / spreadsheet exports — NEVER commit
+*.csv
+*.xlsx
+*.xls
+exports/
+data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+node_modules/
