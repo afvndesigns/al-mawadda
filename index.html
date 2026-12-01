@@ -50,268 +50,1142 @@
       --light-gold: #F1DCA8;
       --bg: #F5F2E9;
       --surface: #FFFFFF;
+      --surface-soft: #FAF7EF;
       --text: #18352D;
-      --muted: #526A61;
+      --muted: #556B63;
       --border: #DFD6BF;
+      --error: #B42318;
+      --error-bg: #FEF3F2;
+      --success: #0E6245;
+      --success-bg: #ECFDF5;
+      --shadow: 0 24px 56px rgba(16, 59, 48, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px 14px;
+      padding: 20px 14px 36px;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(215, 181, 109, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(16, 59, 48, 0.11), transparent 45%),
+        radial-gradient(circle at 18% 12%, rgba(215, 181, 109, 0.18), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(16, 59, 48, 0.10), transparent 44%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D7B56D' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
-      font-family: "Noto Sans Malayalam", "Manjari", "Inter", system-ui, sans-serif;
+      font-family: "Noto Sans Malayalam", "Manjari", "Inter", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    main.portal-card {
-      width: min(100%, 500px);
-      background: var(--surface);
-      border-radius: 24px;
-      border: 1.5px solid var(--border);
-      overflow: hidden;
-      text-align: center;
-      box-shadow: 0 22px 52px rgba(16, 59, 48, 0.16);
+    .app-shell {
+      width: min(100%, 560px);
     }
 
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      border-bottom: 2px solid var(--gold);
+    .view-panel {
+      display: none;
+      animation: fadeSlide 0.3s ease;
     }
 
-    .brand-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #FFFFFF;
-      text-align: left;
-    }
-
-    .brand-bar-left img {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-    }
-
-    .brand-bar-title {
-      font-weight: 700;
-      font-size: 0.96rem;
-      line-height: 1.2;
-    }
-
-    .brand-bar-sub {
-      font-family: "Inter", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--light-gold);
-      text-transform: uppercase;
-    }
-
-    .arabic-pill {
-      font-family: "Amiri", Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--light-gold);
-    }
-
-    .poster-wrap {
-      position: relative;
-      background: var(--primary);
-    }
-
-    .poster-wrap img {
+    .view-panel.active {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1230 / 644;
-      object-fit: cover;
     }
 
-    .content {
-      padding: 24px 22px 26px;
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    h1 {
-      font-family: "Manjari", "Noto Sans Malayalam", sans-serif;
+    /* Home Landing Card */
+    .home-card {
+      position: relative;
+      background: var(--surface);
+      border-radius: 26px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--secondary) 0%, var(--primary) 68%, #0A2820 100%);
+      color: #FFFFFF;
+      padding: 28px 22px 26px;
+      text-align: center;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F1DCA8' stroke-width='1'%3E%3Cpolygon points='48,6 60,36 90,48 60,60 48,90 36,60 6,48 36,36'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .arch-frame {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(241, 220, 168, 0.36);
+      border-radius: 150px 150px 18px 18px;
+      padding: 26px 18px 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 40, 32, 0.28) 100%);
+    }
+
+    .lantern {
+      position: absolute;
+      top: -4px;
+      width: 40px;
+      height: 76px;
+      z-index: 2;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 12px rgba(241, 220, 168, 0.35));
+      animation: lanternSway 5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .lantern-left { left: 16px; }
+    .lantern-right { right: 16px; animation-delay: -2.5s; }
+
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    .bismillah {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1rem;
+      color: var(--light-gold);
       margin: 0 0 6px;
-      font-size: clamp(1.45rem, 4.5vw, 1.75rem);
-      color: var(--primary);
+      opacity: 0.92;
     }
 
-    .meta {
+    .arabic-title {
+      font-family: "Amiri", Georgia, serif;
+      font-size: clamp(2.2rem, 6.5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      background: linear-gradient(180deg, #FFF3CE 0%, var(--gold) 65%, #BA9040 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-divider {
+      width: 140px;
+      height: 2px;
+      margin: 8px auto 12px;
+      background: linear-gradient(90deg, transparent, var(--light-gold), var(--gold), transparent);
+      position: relative;
+    }
+
+    .gold-divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--primary);
+      color: var(--light-gold);
+      padding: 0 8px;
+      font-size: 0.75rem;
+    }
+
+    h1.ml-title {
+      font-family: "Manjari", "Noto Sans Malayalam", sans-serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.45rem);
+      font-weight: 700;
       margin: 0 0 4px;
+      color: #FFFFFF;
+    }
+
+    .en-subtitle {
+      font-family: "Inter", sans-serif;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--secondary);
-      font-size: 0.98rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--light-gold);
+      margin: 0 0 14px;
+    }
+
+    .program-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--light-gold) 50%, var(--gold) 100%);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(215, 181, 109, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      margin: 0 auto 14px;
+      font-size: 0.94rem;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(241, 220, 168, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #F8F4EA;
+    }
+
+    .meta-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--light-gold);
+      flex-shrink: 0;
     }
 
     .organizer {
+      margin: 8px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(241, 220, 168, 0.22);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--light-gold);
+    }
+
+    .home-body {
+      padding: 24px 22px 26px;
+      text-align: center;
+    }
+
+    .notice-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--gold);
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .notice-box.visible {
+      display: block;
+    }
+
+    .closed-box {
+      display: none;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--error-bg);
+      border: 1px solid #FECDCA;
+      color: var(--error);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .closed-box.visible {
+      display: block;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #FFFFFF;
+      font-family: "Noto Sans Malayalam", "Inter", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 24px rgba(16, 59, 48, 0.24);
+      border-bottom: 3px solid var(--gold);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(16, 59, 48, 0.30);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* Form View */
+    .form-card {
+      background: var(--surface);
+      border-radius: 26px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .form-topbar {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(241, 220, 168, 0.35);
+      color: var(--light-gold);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-topbar-title {
+      text-align: right;
+    }
+
+    .form-topbar-title strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .form-topbar-title span {
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      color: var(--light-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .form-body {
+      padding: 24px 22px 26px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .alert-banner.visible { display: block; }
+
+    .alert-banner.error {
+      background: var(--error-bg);
+      border: 1px solid #FECDCA;
+      color: var(--error);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .label-en {
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .req { color: var(--error); }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+      border-right: 1px solid var(--border);
+      padding-right: 10px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Malayalam", sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input.has-prefix {
+      padding-left: 64px;
+      font-family: "Inter", sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(16, 59, 48, 0.12);
+    }
+
+    input.is-invalid {
+      border-color: var(--error);
+      background: #FFFDFC;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--error);
+      margin: 0;
+    }
+
+    .field-error.visible { display: block; }
+
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 11px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      margin-top: 22px;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(241, 220, 168, 0.35);
+      border-top-color: var(--light-gold);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .btn-primary.loading .spinner { display: inline-block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success Confirmation */
+    .success-body {
+      padding: 30px 22px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--success);
+    }
+
+    .success-body h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .success-body .sub {
       margin: 0 0 18px;
       color: var(--muted);
       font-size: 0.92rem;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 20px;
+    .reg-id-box {
+      display: inline-block;
+      padding: 12px 24px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: 1.5px solid var(--gold);
+      color: var(--light-gold);
+      margin-bottom: 20px;
+    }
+
+    .reg-id-box small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .reg-id-box strong {
+      font-family: "Inter", monospace;
+      font-size: 1.32rem;
+      letter-spacing: 0.08em;
       color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.02rem;
-      border-bottom: 3px solid var(--gold);
-      box-shadow: 0 12px 24px rgba(16, 59, 48, 0.22);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 16px 28px rgba(16, 59, 48, 0.28);
-    }
-
-    .secondary-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
+    .summary-table {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+      margin: 0 auto 20px;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      background: #FAF7EF;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .summary-table tr:not(:last-child) th,
+    .summary-table tr:not(:last-child) td {
+      border-bottom: 1px solid #EAE2CE;
+    }
+
+    .summary-table th {
+      padding: 10px 14px;
+      width: 42%;
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-table td {
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
       color: var(--primary);
       font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
-    .redirect-status {
-      margin: 16px 0 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .dot-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      animation: pulse 1.2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(0.85); opacity: 0.5; }
-      50% { transform: scale(1.2); opacity: 1; }
+    @media (max-width: 500px) {
+      .home-hero { padding: 22px 14px 20px; }
+      .arch-frame { padding: 22px 12px 18px; border-radius: 110px 110px 14px 14px; }
+      .lantern { width: 30px; height: 58px; }
+      .lantern-left { left: 10px; }
+      .lantern-right { right: 10px; }
+      .home-body, .form-body, .success-body { padding: 20px 16px 22px; }
     }
   </style>
 </head>
 <body>
-  <main class="portal-card">
-    <div class="brand-bar">
-      <div class="brand-bar-left">
-        <img src="favicon-32x32.png" alt="Al Mawadda Emblem" width="34" height="34">
-        <div>
-          <div class="brand-bar-title">അൽ മവദ്ദ</div>
-          <div class="brand-bar-sub">Al Mawadda</div>
+  <main class="app-shell">
+    <!-- STEP 1: Clean Home View -->
+    <section id="homeView" class="view-panel active" aria-label="Al Mawadda Event Information">
+      <div class="home-card">
+        <header class="home-hero">
+          <div class="hero-pattern" aria-hidden="true"></div>
+
+          <svg class="lantern lantern-left" viewBox="0 0 64 120" aria-hidden="true">
+            <line x1="32" y1="0" x2="32" y2="24" stroke="#F1DCA8" stroke-width="2"/>
+            <circle cx="32" cy="27" r="4" fill="none" stroke="#F1DCA8" stroke-width="2"/>
+            <path d="M20 42 L32 30 L44 42 Z" fill="#D7B56D"/>
+            <rect x="19" y="42" width="26" height="44" rx="5" fill="#103B30" stroke="#F1DCA8" stroke-width="2"/>
+            <rect x="24" y="47" width="16" height="34" rx="3" fill="#FFF3C4" opacity="0.88"/>
+            <path d="M20 86 L44 86 L32 102 Z" fill="#D7B56D"/>
+            <circle cx="32" cy="106" r="2.5" fill="#F1DCA8"/>
+          </svg>
+
+          <svg class="lantern lantern-right" viewBox="0 0 64 120" aria-hidden="true">
+            <line x1="32" y1="0" x2="32" y2="24" stroke="#F1DCA8" stroke-width="2"/>
+            <circle cx="32" cy="27" r="4" fill="none" stroke="#F1DCA8" stroke-width="2"/>
+            <path d="M20 42 L32 30 L44 42 Z" fill="#D7B56D"/>
+            <rect x="19" y="42" width="26" height="44" rx="5" fill="#103B30" stroke="#F1DCA8" stroke-width="2"/>
+            <rect x="24" y="47" width="16" height="34" rx="3" fill="#FFF3C4" opacity="0.88"/>
+            <path d="M20 86 L44 86 L32 102 Z" fill="#D7B56D"/>
+            <circle cx="32" cy="106" r="2.5" fill="#F1DCA8"/>
+          </svg>
+
+          <div class="arch-frame">
+            <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p class="arabic-title" id="cfgArabic" lang="ar" dir="rtl">المَوَدَّة</p>
+            <div class="gold-divider" aria-hidden="true"></div>
+            <h1 class="ml-title" id="cfgMalayalam">അൽ മവദ്ദ</h1>
+            <p class="en-subtitle" id="cfgEnglish">Al Mawadda</p>
+
+            <div class="program-badge" id="cfgProgram">പ്രീ മാരിറ്റൽ കോഴ്സ്</div>
+
+            <div class="event-meta">
+              <span class="meta-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span id="cfgDate">ഡിസംബർ 2026</span>
+              </span>
+              <span class="meta-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span id="cfgVenue">വയനാട് റിസോർട്ട്</span>
+              </span>
+            </div>
+
+            <p class="organizer" id="cfgOrganizer">കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി</p>
+          </div>
+        </header>
+
+        <div class="home-body">
+          <div id="cfgNotice" class="notice-box" role="status"></div>
+          <div id="closedBox" class="closed-box" role="status"></div>
+
+          <button type="button" class="btn-primary" id="startRegistrationBtn">
+            <span>രജിസ്ട്രേഷൻ ഫോം പൂരിപ്പിക്കുക</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
-      <span class="arabic-pill" lang="ar" dir="rtl">المَوَدَّة</span>
-    </div>
+    </section>
 
-    <div class="poster-wrap">
-      <img src="preview.jpg" alt="അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ് — ഡിസംബർ 2026, വയനാട് റിസോർട്ട്" width="1230" height="644">
-    </div>
+    <!-- STEP 2: Registration Form View -->
+    <section id="formView" class="view-panel" aria-labelledby="formHeading">
+      <div class="form-card">
+        <div class="form-topbar">
+          <button type="button" class="back-btn" id="backHomeBtn">← തിരികെ</button>
+          <div class="form-topbar-title">
+            <strong id="formHeading">രജിസ്ട്രേഷൻ ഫോം</strong>
+            <span>Al Mawadda Registration</span>
+          </div>
+        </div>
 
-    <div class="content">
-      <h1>അൽ മവദ്ദ – പ്രീ മാരിറ്റൽ കോഴ്സ്</h1>
-      <p class="meta">ഡിസംബർ 2026 • വയനാട് റിസോർട്ട്</p>
-      <p class="organizer">കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി</p>
+        <div class="form-body">
+          <div id="globalAlert" class="alert-banner" role="alert" aria-live="polite"></div>
 
-      <a
-        id="openForm"
-        class="btn-primary"
-        href="https://script.google.com/macros/s/AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D/exec"
-      >
-        രജിസ്ട്രേഷൻ ഫോം തുറക്കുക • Open Registration
-      </a>
+          <form id="registrationForm" novalidate>
+            <div class="field-grid">
+              <!-- 1. Name -->
+              <div class="field-group">
+                <label class="field-label" for="name">
+                  <span>പേര് <span class="req">*</span></span>
+                  <span class="label-en">Full Name</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="നിങ്ങളുടെ പൂർണ്ണ പേര് നൽകുക"
+                  maxlength="100"
+                  required
+                >
+                <p class="field-error" id="err-name"></p>
+              </div>
 
-      <div class="secondary-actions">
-        <a
-          class="btn-ghost"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://wa.me/?text=%E0%B4%85%E0%B5%BD%20%E0%B4%AE%E0%B4%B5%E0%B4%A6%E0%B5%8D%E0%B4%A6%20%E0%B4%AA%E0%B5%8D%E0%B4%B0%E0%B5%80%20%E0%B4%AE%E0%B4%BE%E0%B4%B0%E0%B4%BF%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%BD%20%E0%B4%95%E0%B5%8B%E0%B4%B4%E0%B5%8D%E0%B4%B8%E0%B5%8D%20%E2%80%94%20%E0%B4%A1%E0%B4%BF%E0%B4%B8%E0%B4%82%E0%B4%AC%E0%B5%BC%202026%2C%20%E0%B4%B5%E0%B4%AF%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B5%8D%20%E0%B4%B1%E0%B4%BF%E0%B4%B8%E0%B5%8B%E0%B5%BC%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B5%8D.%20%E0%B4%B0%E0%B4%9C%E0%B4%BF%E0%B4%B8%E0%B5%8D%E0%B4%9F%E0%B5%8D%E0%B4%B0%E0%B5%87%E0%B4%B7%E0%B5%BB%20%E0%B4%B2%E0%B4%BF%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B5%8D%3A%20https%3A%2F%2Fafvndesigns.github.io%2Fal-mawadda%2F"
-        >
-          വാട്സാപ്പിൽ പങ്കിടുക
-        </a>
-        <button type="button" class="btn-ghost" id="stayBtn">ഈ പേജിൽ തുടരുക</button>
+              <!-- 2. Date of Birth -->
+              <div class="field-group">
+                <label class="field-label" for="dob">
+                  <span>ജനനത്തീയതി <span class="req">*</span></span>
+                  <span class="label-en">Date of Birth</span>
+                </label>
+                <input
+                  type="date"
+                  id="dob"
+                  name="dob"
+                  min="1920-01-01"
+                  required
+                >
+                <p class="field-hint">ഭാവി തീയതികൾ അനുവദനീയമല്ല / Future dates are not allowed.</p>
+                <p class="field-error" id="err-dob"></p>
+              </div>
+
+              <!-- 3. Contact Number -->
+              <div class="field-group">
+                <label class="field-label" for="contactNumber">
+                  <span>ഫോൺ നമ്പർ <span class="req">*</span></span>
+                  <span class="label-en">Contact Number</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="input-prefix">+91</span>
+                  <input
+                    type="tel"
+                    id="contactNumber"
+                    name="contactNumber"
+                    class="has-prefix"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    placeholder="10 അക്ക മൊബൈൽ നമ്പർ"
+                    maxlength="14"
+                    required
+                  >
+                </div>
+                <p class="field-error" id="err-contactNumber"></p>
+              </div>
+
+              <!-- 4. WhatsApp Number + Copy Option -->
+              <div class="field-group">
+                <label class="field-label" for="whatsappNumber">
+                  <span>വാട്സാപ്പ് നമ്പർ <span class="req">*</span></span>
+                  <span class="label-en">WhatsApp Number</span>
+                </label>
+                <div class="sync-row">
+                  <label class="checkbox-label" for="sameAsContact">
+                    <input type="checkbox" id="sameAsContact">
+                    <span>ഫോൺ നമ്പർ തന്നെയാണ്</span>
+                  </label>
+                  <button type="button" class="copy-btn" id="copyPhoneBtn">നമ്പർ പകർത്തുക</button>
+                </div>
+                <div class="input-wrap">
+                  <span class="input-prefix">+91</span>
+                  <input
+                    type="tel"
+                    id="whatsappNumber"
+                    name="whatsappNumber"
+                    class="has-prefix"
+                    inputmode="numeric"
+                    placeholder="10 അക്ക വാട്സാപ്പ് നമ്പർ"
+                    maxlength="14"
+                    required
+                  >
+                </div>
+                <p class="field-error" id="err-whatsappNumber"></p>
+              </div>
+
+              <!-- 5. Place -->
+              <div class="field-group">
+                <label class="field-label" for="place">
+                  <span>സ്ഥലം <span class="req">*</span></span>
+                  <span class="label-en">Place</span>
+                </label>
+                <input
+                  type="text"
+                  id="place"
+                  name="place"
+                  autocomplete="address-level2"
+                  placeholder="നിങ്ങളുടെ സ്ഥലം / മഹല്ല്"
+                  maxlength="120"
+                  required
+                >
+                <p class="field-error" id="err-place"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary submit-btn" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="submitBtnText">രജിസ്ട്രേഷൻ സമർപ്പിക്കുക</span>
+            </button>
+          </form>
+        </div>
       </div>
+    </section>
 
-      <p class="redirect-status" id="redirectStatus">
-        <span class="dot-pulse" aria-hidden="true"></span>
-        <span>രജിസ്ട്രേഷൻ ഫോമിലേക്ക് മാറ്റുന്നു…</span>
-      </p>
-    </div>
+    <!-- STEP 3: Confirmation View -->
+    <section id="successView" class="view-panel" aria-live="polite">
+      <div class="form-card">
+        <div class="success-body">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2>രജിസ്ട്രേഷൻ വിജയകരം!</h2>
+          <p class="sub">Al Mawadda പ്രീ മാരിറ്റൽ കോഴ്സിലേക്ക് നിങ്ങളുടെ രജിസ്ട്രേഷൻ സ്ഥിരീകരിച്ചിരിക്കുന്നു.</p>
+
+          <div class="reg-id-box">
+            <small>Registration ID / രജിസ്ട്രേഷൻ നമ്പർ</small>
+            <strong id="confirmRegId">AMW-2026-0001</strong>
+          </div>
+
+          <table class="summary-table" aria-label="Submitted details">
+            <tbody>
+              <tr><th>പേര് / Name</th><td id="sumName">—</td></tr>
+              <tr><th>ജനനത്തീയതി / DOB</th><td id="sumDob">—</td></tr>
+              <tr><th>ഫോൺ / Contact</th><td id="sumContact">—</td></tr>
+              <tr><th>വാട്സാപ്പ് / WhatsApp</th><td id="sumWhatsapp">—</td></tr>
+              <tr><th>സ്ഥലം / Place</th><td id="sumPlace">—</td></tr>
+            </tbody>
+          </table>
+
+          <button type="button" class="btn-outline" id="registerAnotherBtn">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
     (function () {
-      var formLink = document.getElementById('openForm');
-      var stayBtn = document.getElementById('stayBtn');
-      var statusEl = document.getElementById('redirectStatus');
-      var formUrl = formLink.href;
-      var timerId = null;
+      var API_URL = 'https://script.google.com/macros/s/AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D/exec';
 
-      // Skip auto-redirect when ?preview=1 is passed (useful for inspecting the landing page)
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('preview') === '1') {
-        statusEl.textContent = 'പ്രിവ്യൂ മോഡ് സജീവമാണ് — മുകളിലെ ബട്ടൺ ക്ലിക്ക് ചെയ്ത് ഫോം തുറക്കാം.';
-        return;
+      var homeView = document.getElementById('homeView');
+      var formView = document.getElementById('formView');
+      var successView = document.getElementById('successView');
+
+      var startBtn = document.getElementById('startRegistrationBtn');
+      var backBtn = document.getElementById('backHomeBtn');
+      var closedBox = document.getElementById('closedBox');
+      var noticeBox = document.getElementById('cfgNotice');
+
+      var form = document.getElementById('registrationForm');
+      var globalAlert = document.getElementById('globalAlert');
+      var submitBtn = document.getElementById('submitBtn');
+      var submitBtnText = document.getElementById('submitBtnText');
+
+      var nameEl = document.getElementById('name');
+      var dobEl = document.getElementById('dob');
+      var contactEl = document.getElementById('contactNumber');
+      var whatsappEl = document.getElementById('whatsappNumber');
+      var placeEl = document.getElementById('place');
+      var sameCheck = document.getElementById('sameAsContact');
+      var copyBtn = document.getElementById('copyPhoneBtn');
+      var registerAnotherBtn = document.getElementById('registerAnotherBtn');
+
+      var isSubmitting = false;
+
+      function switchView(target) {
+        [homeView, formView, successView].forEach(function (v) {
+          v.classList.toggle('active', v === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      if (formUrl.indexOf('https://script.google.com/macros/') === 0) {
-        timerId = setTimeout(function () {
-          window.location.replace(formUrl);
-        }, 900);
+      function getTodayIso() {
+        var now = new Date();
+        return now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0');
+      }
+      dobEl.max = getTodayIso();
+
+      // Load live event details configured by Admin
+      fetch(API_URL + '?action=getConfig')
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok || !res.config) return;
+          var c = res.config;
+          if (c.arabicTitle) document.getElementById('cfgArabic').textContent = c.arabicTitle;
+          if (c.malayalamTitle) document.getElementById('cfgMalayalam').textContent = c.malayalamTitle;
+          if (c.englishTitle) document.getElementById('cfgEnglish').textContent = c.englishTitle;
+          if (c.program) document.getElementById('cfgProgram').textContent = c.program;
+          if (c.dateText) document.getElementById('cfgDate').textContent = c.dateText;
+          if (c.venueText) document.getElementById('cfgVenue').textContent = c.venueText;
+          if (c.organizerText) document.getElementById('cfgOrganizer').textContent = c.organizerText;
+
+          if (c.noticeText && c.noticeText.trim()) {
+            noticeBox.textContent = c.noticeText.trim();
+            noticeBox.classList.add('visible');
+          }
+
+          if (c.isOpen === false) {
+            closedBox.textContent = c.closedMessage || 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു. / Registration is currently closed.';
+            closedBox.classList.add('visible');
+            startBtn.style.display = 'none';
+          }
+        })
+        .catch(function () {});
+
+      startBtn.addEventListener('click', function () {
+        switchView(formView);
+        setTimeout(function () { nameEl.focus(); }, 180);
+      });
+
+      backBtn.addEventListener('click', function () {
+        switchView(homeView);
+      });
+
+      function normalizeMobile(raw) {
+        var digits = String(raw || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.indexOf('0') === 0) digits = digits.slice(1);
+        return digits;
       }
 
-      stayBtn.addEventListener('click', function () {
-        if (timerId !== null) {
-          clearTimeout(timerId);
-          timerId = null;
+      function isValidIndianMobile(digits) {
+        return /^[6-9]\d{9}$/.test(digits);
+      }
+
+      function showFieldError(fieldId, msg) {
+        var input = document.getElementById(fieldId);
+        var err = document.getElementById('err-' + fieldId);
+        if (input) input.classList.add('is-invalid');
+        if (err) {
+          err.textContent = msg;
+          err.classList.add('visible');
         }
-        statusEl.textContent = 'ഓട്ടോ-റീഡയറക്ട് നിർത്തി — മുകളിലെ ബട്ടൺ ക്ലിക്ക് ചെയ്ത് ഫോം തുറക്കാം.';
+      }
+
+      function clearFieldError(fieldId) {
+        var input = document.getElementById(fieldId);
+        var err = document.getElementById('err-' + fieldId);
+        if (input) input.classList.remove('is-invalid');
+        if (err) {
+          err.textContent = '';
+          err.classList.remove('visible');
+        }
+      }
+
+      function clearAllErrors() {
+        ['name', 'dob', 'contactNumber', 'whatsappNumber', 'place'].forEach(clearFieldError);
+        globalAlert.className = 'alert-banner';
+        globalAlert.textContent = '';
+      }
+
+      function showAlert(msg) {
+        globalAlert.className = 'alert-banner visible error';
+        globalAlert.textContent = msg;
+        globalAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function syncWhatsapp() {
+        whatsappEl.value = contactEl.value;
+        clearFieldError('whatsappNumber');
+      }
+
+      sameCheck.addEventListener('change', function () {
+        if (sameCheck.checked) {
+          syncWhatsapp();
+          whatsappEl.readOnly = true;
+        } else {
+          whatsappEl.readOnly = false;
+        }
+      });
+
+      copyBtn.addEventListener('click', function () {
+        sameCheck.checked = true;
+        syncWhatsapp();
+        whatsappEl.readOnly = true;
+      });
+
+      contactEl.addEventListener('input', function () {
+        clearFieldError('contactNumber');
+        if (sameCheck.checked) syncWhatsapp();
+      });
+
+      [nameEl, dobEl, whatsappEl, placeEl].forEach(function (el) {
+        el.addEventListener('input', function () { clearFieldError(el.id); });
+      });
+
+      function validateForm() {
+        clearAllErrors();
+        var valid = true;
+
+        var name = nameEl.value.trim().replace(/\s+/g, ' ');
+        var dob = dobEl.value.trim();
+        var contact = normalizeMobile(contactEl.value);
+        var whatsapp = normalizeMobile(whatsappEl.value);
+        var place = placeEl.value.trim().replace(/\s+/g, ' ');
+        var today = getTodayIso();
+
+        if (name.length < 2) {
+          showFieldError('name', 'ദയവായി നിങ്ങളുടെ പൂർണ്ണ പേര് നൽകുക.');
+          valid = false;
+        }
+        if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) {
+          showFieldError('dob', 'ദയവായി ജനനത്തീയതി തിരഞ്ഞെടുക്കുക.');
+          valid = false;
+        } else if (dob > today) {
+          showFieldError('dob', 'ഭാവി തീയതി ജനനത്തീയതിയായി നൽകാൻ കഴിയില്ല.');
+          valid = false;
+        } else if (dob < '1920-01-01') {
+          showFieldError('dob', 'ദയവായി സാധുവായ ജനനത്തീയതി നൽകുക.');
+          valid = false;
+        }
+        if (!isValidIndianMobile(contact)) {
+          showFieldError('contactNumber', 'സാധുവായ 10 അക്ക ഇന്ത്യൻ മൊബൈൽ നമ്പർ നൽകുക.');
+          valid = false;
+        } else {
+          contactEl.value = contact;
+        }
+        if (!isValidIndianMobile(whatsapp)) {
+          showFieldError('whatsappNumber', 'സാധുവായ 10 അക്ക വാട്സാപ്പ് നമ്പർ നൽകുക.');
+          valid = false;
+        } else {
+          whatsappEl.value = whatsapp;
+        }
+        if (place.length < 2) {
+          showFieldError('place', 'ദയവായി നിങ്ങളുടെ സ്ഥലം നൽകുക.');
+          valid = false;
+        }
+
+        if (!valid) {
+          showAlert('ദയവായി ഫോമിലെ വിവരങ്ങൾ പരിശോധിച്ച് ശരിയായി പൂരിപ്പിക്കുക.');
+          return null;
+        }
+
+        return {
+          action: 'register',
+          name: name,
+          dob: dob,
+          contactNumber: contact,
+          whatsappNumber: whatsapp,
+          place: place
+        };
+      }
+
+      function setLoading(loading) {
+        isSubmitting = loading;
+        submitBtn.disabled = loading;
+        submitBtn.classList.toggle('loading', loading);
+        submitBtnText.textContent = loading
+          ? 'സമർപ്പിക്കുന്നു... ദയവായി കാത്തിരിക്കുക'
+          : 'രജിസ്ട്രേഷൻ സമർപ്പിക്കുക';
+      }
+
+      function showConfirmation(res, payload) {
+        var p = (res && res.participant) ? res.participant : payload;
+        document.getElementById('confirmRegId').textContent = (res && res.registrationId) ? res.registrationId : 'AMW-2026';
+        document.getElementById('sumName').textContent = p.name;
+        document.getElementById('sumDob').textContent = p.dob;
+        document.getElementById('sumContact').textContent = '+91 ' + p.contactNumber;
+        document.getElementById('sumWhatsapp').textContent = '+91 ' + p.whatsappNumber;
+        document.getElementById('sumPlace').textContent = p.place;
+        switchView(successView);
+      }
+
+      registerAnotherBtn.addEventListener('click', function () {
+        form.reset();
+        sameCheck.checked = false;
+        whatsappEl.readOnly = false;
+        clearAllErrors();
+        switchView(formView);
+        nameEl.focus();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        var payload = validateForm();
+        if (!payload) return;
+
+        try {
+          var submitted = JSON.parse(sessionStorage.getItem('amw_submitted_phones') || '{}');
+          if (submitted[payload.contactNumber]) {
+            showAlert('ഈ ഫോൺ നമ്പർ ഉപയോഗിച്ച് ഇതിനകം രജിസ്ട്രേഷൻ സമർപ്പിച്ചിട്ടുണ്ട്. (ID: ' + submitted[payload.contactNumber] + ')');
+            return;
+          }
+        } catch (_) {}
+
+        setLoading(true);
+
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            setLoading(false);
+            if (res && res.ok) {
+              try {
+                var submitted = JSON.parse(sessionStorage.getItem('amw_submitted_phones') || '{}');
+                submitted[payload.contactNumber] = res.registrationId || 'SUBMITTED';
+                sessionStorage.setItem('amw_submitted_phones', JSON.stringify(submitted));
+              } catch (_) {}
+              showConfirmation(res, payload);
+            } else {
+              if (res && res.fieldErrors) {
+                Object.keys(res.fieldErrors).forEach(function (k) {
+                  showFieldError(k, res.fieldErrors[k]);
+                });
+              }
+              showAlert((res && res.message) ? res.message : 'രജിസ്ട്രേഷൻ പൂർത്തിയാക്കാൻ സാധിച്ചില്ല.');
+            }
+          })
+          .catch(function () {
+            setLoading(false);
+            showAlert('നെറ്റ്‌വർക്ക് പിശക്. ദയവായി ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.');
+          });
       });
     })();
   </script>

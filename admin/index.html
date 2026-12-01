@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — അൽ മവദ്ദ | Al Mawadda</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#103B30">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #103B30;
+      --secondary: #174A3B;
+      --gold: #D7B56D;
+      --light-gold: #F1DCA8;
+      --bg: #F5F2E9;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF7EF;
+      --text: #18352D;
+      --muted: #556B63;
+      --border: #DFD6BF;
+      --error: #B42318;
+      --error-bg: #FEF3F2;
+      --success: #0E6245;
+      --success-bg: #ECFDF5;
+      --shadow: 0 18px 44px rgba(16, 59, 48, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(215, 181, 109, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(16, 59, 48, 0.08), transparent 40%);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Login Shell */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 14px;
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .login-header {
+      background: linear-gradient(155deg, var(--secondary), var(--primary));
+      color: #FFFFFF;
+      padding: 26px 22px 22px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .login-header img {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 10px;
+    }
+
+    .login-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+    }
+
+    .login-header p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--light-gold);
+    }
+
+    .login-body {
+      padding: 24px 22px 26px;
+    }
+
+    .setup-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #FFFBEB;
+      border: 1px solid var(--gold);
+      color: #5C4308;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .setup-box.visible { display: block; }
+    .setup-box code {
+      background: rgba(16, 59, 48, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    /* Admin App Layout */
+    .admin-app {
+      display: none;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .admin-app.visible { display: block; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1.5px solid rgba(215, 181, 109, 0.55);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .topbar-brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .topbar-brand span {
+      font-size: 0.78rem;
+      color: var(--light-gold);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--light-gold), var(--gold));
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(241, 220, 168, 0.35);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--primary);
+    }
+
+    .btn-whatsapp {
+      background: #187742;
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      background: #FEF3F2;
+      border-color: #FECDCA;
+      color: var(--error);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 17px;
+      box-shadow: 0 8px 22px rgba(16, 59, 48, 0.06);
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+
+    .badge-open {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-closed {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Forms */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(16, 59, 48, 0.07);
+      margin-bottom: 18px;
+    }
+
+    .panel-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .search-input { max-width: 290px; }
+    .filter-select { max-width: 190px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #EFE9D8;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+    }
+
+    /* Alert & Toast */
+    .alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .alert.visible { display: block; }
+    .alert.error { background: var(--error-bg); border: 1px solid #FECDCA; color: var(--error); }
+    .alert.success { background: var(--success-bg); border: 1px solid #A6F4C5; color: var(--success); }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toast.visible { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 32, 26, 0.55);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.visible { display: grid; }
+
+    .modal-card {
+      width: min(100%, 480px);
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginShell" class="login-shell">
+    <div class="login-card">
+      <div class="login-header">
+        <img src="../favicon.svg" alt="Al Mawadda Emblem">
+        <h1>അൽ മവദ്ദ — Admin Portal</h1>
+        <p>കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി</p>
+      </div>
+      <div class="login-body">
+        <div id="setupBox" class="setup-box">
+          <strong>First-Time Admin Password Setup Required</strong><br>
+          Open your Google Apps Script project -> <em>Project Settings -> Script Properties</em> and add property
+          <code>ADMIN_PASSWORD</code> with your chosen password (or run <code>setAdminPassword("...")</code> in the editor), then reload this page.
+        </div>
+
+        <div id="loginAlert" class="alert error" role="alert"></div>
+
+        <form id="loginForm">
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="adminPasswordInput">Admin Password</label>
+            <input type="password" id="adminPasswordInput" autocomplete="current-password" placeholder="Enter admin password" required>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--muted);margin-bottom:16px;cursor:pointer;">
+            <input type="checkbox" id="showLoginPw"> Show password
+          </label>
+          <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;padding:13px;">
+            Sign In to Admin Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN WORKSPACE -->
+  <main id="adminApp" class="admin-app">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="../favicon.svg" alt="Al Mawadda">
+        <div>
+          <h1>Al Mawadda Admin Panel</h1>
+          <span>Manage Registrations, Event Details &amp; Direct Sharing</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost-light" href="../" target="_blank" rel="noopener noreferrer">Open Registration Page</a>
+        <button type="button" class="btn btn-gold" id="refreshBtn">Refresh Data</button>
+        <button type="button" class="btn btn-ghost-light" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Registration summary">
+      <div class="stat-card"><small>Total Registrations</small><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><small>Today</small><strong id="statToday">0</strong></div>
+      <div class="stat-card"><small>Unique Places</small><strong id="statPlaces">0</strong></div>
+      <div class="stat-card"><small>Registration Status</small><strong id="statStatus">—</strong></div>
+    </section>
+
+    <nav class="tabs" aria-label="Admin sections">
+      <button type="button" class="tab-btn active" data-tab="registrationsTab">Registrations</button>
+      <button type="button" class="tab-btn" data-tab="settingsTab">Event &amp; Date Settings</button>
+      <button type="button" class="tab-btn" data-tab="shareTab">Share &amp; Security</button>
+    </nav>
+
+    <!-- TAB 1: REGISTRATIONS -->
+    <section id="registrationsTab" class="tab-panel active">
+      <div class="panel-card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search name, phone, ID, place...">
+            <select id="placeFilter" class="filter-select">
+              <option value="">All Places</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="addRegBtn">+ Add Entry</button>
+            <button type="button" class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>DOB</th>
+                <th>Contact</th>
+                <th>WhatsApp</th>
+                <th>Place</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="regTableBody">
+              <tr><td colspan="8" class="empty-state">Loading registrations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVENT SETTINGS -->
+    <section id="settingsTab" class="tab-panel">
+      <div class="panel-card">
+        <h2>Update Event Details &amp; Homepage Content</h2>
+        <div id="settingsAlert" class="alert"></div>
+        <form id="settingsForm" class="form-grid">
+          <div class="field">
+            <label for="setArabicTitle">Arabic Title</label>
+            <input type="text" id="setArabicTitle" required>
+          </div>
+          <div class="field">
+            <label for="setMalayalamTitle">Malayalam Title</label>
+            <input type="text" id="setMalayalamTitle" required>
+          </div>
+          <div class="field">
+            <label for="setEnglishTitle">English Subtitle</label>
+            <input type="text" id="setEnglishTitle" required>
+          </div>
+          <div class="field">
+            <label for="setProgram">Program Name</label>
+            <input type="text" id="setProgram" required>
+          </div>
+          <div class="field">
+            <label for="setDateText">Event Date</label>
+            <input type="text" id="setDateText" placeholder="ഉദാ: ഡിസംബർ 2026" required>
+          </div>
+          <div class="field">
+            <label for="setVenueText">Venue</label>
+            <input type="text" id="setVenueText" placeholder="വയനാട് റിസോർട്ട്" required>
+          </div>
+          <div class="field field-full">
+            <label for="setOrganizerText">Organizer</label>
+            <input type="text" id="setOrganizerText" required>
+          </div>
+          <div class="field field-full">
+            <label for="setNoticeText">Optional Notice Banner (leave blank to hide)</label>
+            <input type="text" id="setNoticeText" placeholder="ഉദാ: രജിസ്ട്രേഷൻ അവസാന തീയതി ഡിസംബർ 15">
+          </div>
+          <div class="field field-full">
+            <label class="toggle-row" for="setIsOpen">
+              <input type="checkbox" id="setIsOpen">
+              <span>Registration Open (uncheck to temporarily close new submissions)</span>
+            </label>
+          </div>
+          <div class="field field-full">
+            <label for="setClosedMessage">Closed Message (shown when registration is closed)</label>
+            <input type="text" id="setClosedMessage">
+          </div>
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save &amp; Publish Changes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHARE & SECURITY -->
+    <section id="shareTab" class="tab-panel">
+      <div class="panel-card">
+        <h2>Direct Share — WhatsApp &amp; Anywhere</h2>
+        <div class="field">
+          <label for="shareMessageBox">Invitation Message</label>
+          <textarea id="shareMessageBox" rows="6"></textarea>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="btn btn-whatsapp" id="shareWaBtn">Share to WhatsApp</button>
+          <button type="button" class="btn btn-primary" id="shareNativeBtn">Share Anywhere</button>
+          <button type="button" class="btn btn-outline" id="copyMsgBtn">Copy Message</button>
+          <button type="button" class="btn btn-outline" id="copyLinkBtn">Copy Public Link</button>
+          <button type="button" class="btn btn-outline" id="resetShareBtn">Build From Current Event Info</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Change Admin Password</h2>
+        <div id="pwAlert" class="alert"></div>
+        <form id="pwForm" class="form-grid">
+          <div class="field">
+            <label for="curPw">Current Password</label>
+            <input type="password" id="curPw" required>
+          </div>
+          <div class="field">
+            <label for="newPw">New Password (min 6 chars)</label>
+            <input type="password" id="newPw" minlength="6" required>
+          </div>
+          <div class="field">
+            <label for="confPw">Confirm New Password</label>
+            <input type="password" id="confPw" minlength="6" required>
+          </div>
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary" id="changePwBtn">Update Admin Password</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT REGISTRATION MODAL -->
+  <div id="regModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="regModalTitle">Edit Registration</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalAlert" class="alert error"></div>
+      <form id="regModalForm" class="form-grid" style="grid-template-columns:1fr;">
+        <input type="hidden" id="editRowNumber">
+        <div class="field">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="field">
+          <label for="editDob">Date of Birth</label>
+          <input type="date" id="editDob" min="1920-01-01" required>
+        </div>
+        <div class="field">
+          <label for="editContact">Contact Number (10 digits)</label>
+          <input type="tel" id="editContact" maxlength="14" required>
+        </div>
+        <div class="field">
+          <label for="editWhatsapp">WhatsApp Number (10 digits)</label>
+          <input type="tel" id="editWhatsapp" maxlength="14" required>
+        </div>
+        <div class="field">
+          <label for="editPlace">Place</label>
+          <input type="text" id="editPlace" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveRegModalBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      var API_URL = 'https://script.google.com/macros/s/AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D/exec';
+      var PUBLIC_URL = 'https://afvndesigns.github.io/al-mawadda/';
+      var TOKEN_KEY = 'amw_admin_token';
+
+      var loginShell = document.getElementById('loginShell');
+      var adminApp = document.getElementById('adminApp');
+      var setupBox = document.getElementById('setupBox');
+      var loginAlert = document.getElementById('loginAlert');
+      var loginForm = document.getElementById('loginForm');
+      var loginPwInput = document.getElementById('adminPasswordInput');
+      var loginBtn = document.getElementById('loginBtn');
+
+      var state = {
+        token: sessionStorage.getItem(TOKEN_KEY) || '',
+        config: null,
+        registrations: []
+      };
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('visible');
+        setTimeout(function () { t.classList.remove('visible'); }, 2800);
+      }
+
+      function setAlert(el, type, msg) {
+        if (!msg) {
+          el.className = 'alert';
+          el.textContent = '';
+          return;
+        }
+        el.className = 'alert visible ' + type;
+        el.textContent = msg;
+      }
+
+      function apiPost(payload) {
+        return fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); });
+      }
+
+      function todayIso() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      document.getElementById('editDob').max = todayIso();
+
+      document.getElementById('showLoginPw').addEventListener('change', function (e) {
+        loginPwInput.type = e.target.checked ? 'text' : 'password';
+      });
+
+      // Check initial admin config status & existing session
+      fetch(API_URL + '?action=adminStatus')
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && res.configured === false) {
+            setupBox.classList.add('visible');
+          }
+        })
+        .catch(function () {});
+
+      if (state.token) {
+        loadDashboard();
+      }
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        setAlert(loginAlert, 'error', '');
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing in...';
+
+        apiPost({ action: 'adminLogin', password: loginPwInput.value })
+          .then(function (res) {
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Sign In to Admin Dashboard';
+            if (res && res.ok && res.token) {
+              state.token = res.token;
+              sessionStorage.setItem(TOKEN_KEY, res.token);
+              loginPwInput.value = '';
+              loadDashboard();
+            } else {
+              if (res && res.needsSetup) setupBox.classList.add('visible');
+              setAlert(loginAlert, 'error', (res && res.message) || 'Login failed.');
+            }
+          })
+          .catch(function () {
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Sign In to Admin Dashboard';
+            setAlert(loginAlert, 'error', 'Network error while connecting to server.');
+          });
+      });
+
+      function signOut(msg) {
+        var tok = state.token;
+        state.token = '';
+        sessionStorage.removeItem(TOKEN_KEY);
+        adminApp.classList.remove('visible');
+        loginShell.style.display = 'grid';
+        if (msg) setAlert(loginAlert, 'error', msg);
+        if (tok) apiPost({ action: 'adminLogout', token: tok }).catch(function () {});
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', function () { signOut(''); });
+      document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+
+      function loadDashboard() {
+        apiPost({ action: 'adminDashboard', token: state.token })
+          .then(function (res) {
+            if (!res || !res.ok) {
+              if (res && res.unauthorized) {
+                signOut(res.message);
+              } else {
+                showToast((res && res.message) || 'Failed to load data.');
+              }
+              return;
+            }
+            loginShell.style.display = 'none';
+            adminApp.classList.add('visible');
+            state.config = res.config || {};
+            state.registrations = res.registrations || [];
+            renderStats();
+            populatePlaceFilter();
+            renderTable();
+            populateSettingsForm();
+          })
+          .catch(function () {
+            showToast('Failed to reach server.');
+          });
+      }
+
+      function renderStats() {
+        var regs = state.registrations;
+        var today = todayIso();
+        var todayCount = 0;
+        var places = {};
+        regs.forEach(function (r) {
+          if (r.timestamp && r.timestamp.indexOf(today) === 0) todayCount++;
+          if (r.place) places[r.place.toLowerCase()] = true;
+        });
+
+        document.getElementById('statTotal').textContent = String(regs.length);
+        document.getElementById('statToday').textContent = String(todayCount);
+        document.getElementById('statPlaces').textContent = String(Object.keys(places).length);
+
+        var st = document.getElementById('statStatus');
+        var isOpen = !(state.config && state.config.isOpen === false);
+        st.innerHTML = isOpen
+          ? '<span class="badge-open">OPEN</span>'
+          : '<span class="badge-closed">CLOSED</span>';
+      }
+
+      function populatePlaceFilter() {
+        var sel = document.getElementById('placeFilter');
+        var current = sel.value;
+        var seen = {};
+        var options = ['<option value="">All Places</option>'];
+        state.registrations.forEach(function (r) {
+          var p = (r.place || '').trim();
+          if (p && !seen[p.toLowerCase()]) {
+            seen[p.toLowerCase()] = p;
+          }
+        });
+        Object.keys(seen).sort().forEach(function (k) {
+          options.push('<option value="' + escapeHtml(seen[k]) + '">' + escapeHtml(seen[k]) + '</option>');
+        });
+        sel.innerHTML = options.join('');
+        sel.value = current;
+      }
+
+      function getFilteredRegistrations() {
+        var q = document.getElementById('searchInput').value.trim().toLowerCase();
+        var place = document.getElementById('placeFilter').value.trim().toLowerCase();
+        return state.registrations.filter(function (r) {
+          if (place && (r.place || '').trim().toLowerCase() !== place) return false;
+          if (!q) return true;
+          return [r.registrationId, r.name, r.contactNumber, r.whatsappNumber, r.place]
+            .join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('regTableBody');
+        var list = getFilteredRegistrations();
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No matching registrations found.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(function (r) {
+          var waNum = (r.whatsappNumber || r.contactNumber || '').replace(/\D/g, '');
+          var waHref = waNum.length === 10
+            ? 'https://wa.me/91' + waNum + '?text=' + encodeURIComponent('അസ്സലാമു അലൈക്കും ' + r.name + ', അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സിലേക്ക് (ID: ' + r.registrationId + ') സ്വാഗതം.')
+            : '#';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(r.registrationId) + '</strong></td>' +
+            '<td>' + escapeHtml(r.name) + '</td>' +
+            '<td>' + escapeHtml(r.dob) + '</td>' +
+            '<td>' + escapeHtml(r.contactNumber) + '</td>' +
+            '<td>' + escapeHtml(r.whatsappNumber) + '</td>' +
+            '<td>' + escapeHtml(r.place) + '</td>' +
+            '<td>' + escapeHtml(r.timestamp) + '</td>' +
+            '<td><div class="row-actions">' +
+              (waNum.length === 10 ? '<a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" href="' + waHref + '">WhatsApp</a>' : '') +
+              '<button type="button" class="btn btn-outline btn-sm" data-edit="' + r.rowNumber + '">Edit</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" data-del="' + r.rowNumber + '">Delete</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      document.getElementById('searchInput').addEventListener('input', renderTable);
+      document.getElementById('placeFilter').addEventListener('change', renderTable);
+
+      // Tabs switching
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+        });
+      });
+
+      // Settings form
+      function buildShareMessageFromConfig(c) {
+        return (c.malayalamTitle || 'അൽ മവദ്ദ') + ' — ' + (c.program || 'പ്രീ മാരിറ്റൽ കോഴ്സ്') + '\n' +
+          (c.dateText || 'ഡിസംബർ 2026') + ' • ' + (c.venueText || 'വയനാട് റിസോർട്ട്') + '\n' +
+          (c.organizerText || 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി') + '\n\n' +
+          'രജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' + PUBLIC_URL;
+      }
+
+      function populateSettingsForm() {
+        var c = state.config || {};
+        document.getElementById('setArabicTitle').value = c.arabicTitle || '';
+        document.getElementById('setMalayalamTitle').value = c.malayalamTitle || '';
+        document.getElementById('setEnglishTitle').value = c.englishTitle || '';
+        document.getElementById('setProgram').value = c.program || '';
+        document.getElementById('setDateText').value = c.dateText || '';
+        document.getElementById('setVenueText').value = c.venueText || '';
+        document.getElementById('setOrganizerText').value = c.organizerText || '';
+        document.getElementById('setNoticeText').value = c.noticeText || '';
+        document.getElementById('setIsOpen').checked = c.isOpen !== false;
+        document.getElementById('setClosedMessage').value = c.closedMessage || '';
+        document.getElementById('shareMessageBox').value = c.shareMessage || buildShareMessageFromConfig(c);
+      }
+
+      document.getElementById('settingsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('saveSettingsBtn');
+        var alertEl = document.getElementById('settingsAlert');
+        setAlert(alertEl, '', '');
+        btn.disabled = true;
+
+        var updatedConfig = {
+          arabicTitle: document.getElementById('setArabicTitle').value.trim(),
+          malayalamTitle: document.getElementById('setMalayalamTitle').value.trim(),
+          englishTitle: document.getElementById('setEnglishTitle').value.trim(),
+          program: document.getElementById('setProgram').value.trim(),
+          dateText: document.getElementById('setDateText').value.trim(),
+          venueText: document.getElementById('setVenueText').value.trim(),
+          organizerText: document.getElementById('setOrganizerText').value.trim(),
+          noticeText: document.getElementById('setNoticeText').value.trim(),
+          isOpen: document.getElementById('setIsOpen').checked,
+          closedMessage: document.getElementById('setClosedMessage').value.trim(),
+          shareMessage: document.getElementById('shareMessageBox').value.trim()
+        };
+
+        apiPost({ action: 'adminUpdateConfig', token: state.token, config: updatedConfig })
+          .then(function (res) {
+            btn.disabled = false;
+            if (res && res.ok) {
+              state.config = res.config;
+              renderStats();
+              setAlert(alertEl, 'success', res.message || 'Settings saved.');
+              showToast('Homepage settings updated!');
+            } else {
+              if (res && res.unauthorized) return signOut(res.message);
+              setAlert(alertEl, 'error', (res && res.message) || 'Failed to update settings.');
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            setAlert(alertEl, 'error', 'Network error.');
+          });
+      });
+
+      // Share actions
+      document.getElementById('resetShareBtn').addEventListener('click', function () {
+        document.getElementById('shareMessageBox').value = buildShareMessageFromConfig(state.config || {});
+      });
+
+      document.getElementById('shareWaBtn').addEventListener('click', function () {
+        var text = document.getElementById('shareMessageBox').value.trim();
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('shareNativeBtn').addEventListener('click', function () {
+        var text = document.getElementById('shareMessageBox').value.trim();
+        if (navigator.share) {
+          navigator.share({
+            title: (state.config && state.config.malayalamTitle) || 'അൽ മവദ്ദ | പ്രീ മാരിറ്റൽ കോഴ്സ്',
+            text: text,
+            url: PUBLIC_URL
+          }).catch(function () {});
+        } else {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Message copied — paste anywhere to share!');
+          });
+        }
+      });
+
+      document.getElementById('copyMsgBtn').addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('shareMessageBox').value.trim())
+          .then(function () { showToast('Invitation message copied!'); });
+      });
+
+      document.getElementById('copyLinkBtn').addEventListener('click', function () {
+        navigator.clipboard.writeText(PUBLIC_URL)
+          .then(function () { showToast('Registration URL copied!'); });
+      });
+
+      // Change password
+      document.getElementById('pwForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var alertEl = document.getElementById('pwAlert');
+        var cur = document.getElementById('curPw').value;
+        var nw = document.getElementById('newPw').value.trim();
+        var cf = document.getElementById('confPw').value.trim();
+        if (nw !== cf) {
+          setAlert(alertEl, 'error', 'New passwords do not match.');
+          return;
+        }
+        var btn = document.getElementById('changePwBtn');
+        btn.disabled = true;
+        apiPost({ action: 'adminChangePassword', token: state.token, currentPassword: cur, newPassword: nw })
+          .then(function (res) {
+            btn.disabled = false;
+            if (res && res.ok) {
+              document.getElementById('pwForm').reset();
+              setAlert(alertEl, 'success', res.message);
+            } else {
+              if (res && res.unauthorized) return signOut(res.message);
+              setAlert(alertEl, 'error', (res && res.message) || 'Failed to change password.');
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            setAlert(alertEl, 'error', 'Network error.');
+          });
+      });
+
+      // Export CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', function () {
+        var rows = getFilteredRegistrations();
+        var headers = ['Registration ID', 'Timestamp', 'Name', 'Date of Birth', 'Contact Number', 'WhatsApp Number', 'Place'];
+        var csvLines = [headers.join(',')];
+        rows.forEach(function (r) {
+          var vals = [r.registrationId, r.timestamp, r.name, r.dob, r.contactNumber, r.whatsappNumber, r.place].map(function (v) {
+            return '"' + String(v || '').replace(/"/g, '""') + '"';
+          });
+          csvLines.push(vals.join(','));
+        });
+        var blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'al-mawadda-registrations-' + todayIso() + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Add / Edit / Delete modal
+      var modal = document.getElementById('regModal');
+      var modalAlert = document.getElementById('modalAlert');
+
+      function openModal(reg) {
+        setAlert(modalAlert, '', '');
+        document.getElementById('regModalTitle').textContent = reg ? 'Edit Registration (' + reg.registrationId + ')' : 'Add Registration';
+        document.getElementById('editRowNumber').value = reg ? reg.rowNumber : '';
+        document.getElementById('editName').value = reg ? reg.name : '';
+        document.getElementById('editDob').value = reg ? reg.dob : '';
+        document.getElementById('editContact').value = reg ? reg.contactNumber : '';
+        document.getElementById('editWhatsapp').value = reg ? reg.whatsappNumber : '';
+        document.getElementById('editPlace').value = reg ? reg.place : '';
+        modal.classList.add('visible');
+      }
+
+      function closeModal() { modal.classList.remove('visible'); }
+
+      document.getElementById('addRegBtn').addEventListener('click', function () { openModal(null); });
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+      document.getElementById('regTableBody').addEventListener('click', function (e) {
+        var editRow = e.target.getAttribute('data-edit');
+        var delRow = e.target.getAttribute('data-del');
+        if (editRow) {
+          var found = state.registrations.find(function (r) { return String(r.rowNumber) === String(editRow); });
+          if (found) openModal(found);
+        } else if (delRow) {
+          var target = state.registrations.find(function (r) { return String(r.rowNumber) === String(delRow); });
+          var label = target ? (target.name + ' (' + target.registrationId + ')') : ('row ' + delRow);
+          if (!confirm('Delete registration for ' + label + '?')) return;
+          apiPost({ action: 'adminDeleteRegistration', token: state.token, rowNumber: Number(delRow) })
+            .then(function (res) {
+              if (res && res.ok) {
+                showToast('Registration deleted.');
+                loadDashboard();
+              } else {
+                if (res && res.unauthorized) return signOut(res.message);
+                showToast((res && res.message) || 'Delete failed.');
+              }
+            });
+        }
+      });
+
+      document.getElementById('regModalForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        setAlert(modalAlert, '', '');
+        var btn = document.getElementById('saveRegModalBtn');
+        btn.disabled = true;
+
+        apiPost({
+          action: 'adminSaveRegistration',
+          token: state.token,
+          rowNumber: Number(document.getElementById('editRowNumber').value || 0),
+          name: document.getElementById('editName').value.trim(),
+          dob: document.getElementById('editDob').value.trim(),
+          contactNumber: document.getElementById('editContact').value.trim(),
+          whatsappNumber: document.getElementById('editWhatsapp').value.trim(),
+          place: document.getElementById('editPlace').value.trim()
+        })
+          .then(function (res) {
+            btn.disabled = false;
+            if (res && res.ok) {
+              closeModal();
+              showToast(res.message || 'Saved!');
+              loadDashboard();
+            } else {
+              if (res && res.unauthorized) return signOut(res.message);
+              setAlert(modalAlert, 'error', (res && res.message) || 'Validation error.');
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            setAlert(modalAlert, 'error', 'Network error.');
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

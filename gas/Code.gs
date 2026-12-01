@@ -1,36 +1,78 @@
 /**
- * Al Mawadda — Pre-Marital Course Registration Backend
- * Google Apps Script Web App connected to existing Google Spreadsheet.
+ * Al Mawadda — Pre-Marital Course Registration & Admin API
+ * Google Apps Script backend for https://afvndesigns.github.io/al-mawadda/
  *
+ * Connected Spreadsheet ID: 1u0F4xXS4TkYyeTXXJ0p8O0xR5DFayKPZhsRWJSQIQoA
  * Organizer: Kolappa Mahallu Muslim Jama-ath Committee
- * Program: Al Mawadda Pre-Marital Course | December 2026 | Wayanad Resort
  */
 
 var SPREADSHEET_ID = '1u0F4xXS4TkYyeTXXJ0p8O0xR5DFayKPZhsRWJSQIQoA';
 var DEFAULT_SHEET_NAME = 'Registrations';
-var TEST_SHEET_NAME = 'Test_Registrations';
+var SETTINGS_SHEET_NAME = 'Settings';
 var TIMEZONE = 'Asia/Kolkata';
-var FAVICON_URL = 'https://afvndesigns.github.io/al-mawadda/favicon-32x32.png';
+var PUBLIC_PORTAL_URL = 'https://afvndesigns.github.io/al-mawadda/';
+var SESSION_TTL_SECONDS = 7200; // 2 hours
+var MAX_LOGIN_ATTEMPTS = 5;
+
+var DEFAULT_CONFIG = {
+  arabicTitle: 'المَوَدَّة',
+  malayalamTitle: 'അൽ മവദ്ദ',
+  englishTitle: 'Al Mawadda',
+  program: 'പ്രീ മാരിറ്റൽ കോഴ്സ്',
+  programSub: 'Pre-Marital Course',
+  dateText: 'ഡിസംബർ 2026',
+  venueText: 'വയനാട് റിസോർട്ട്',
+  organizerText: 'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി',
+  noticeText: '',
+  isOpen: true,
+  closedMessage: 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു. / Registration is currently closed.',
+  shareMessage:
+    'അൽ മവദ്ദ പ്രീ മാരിറ്റൽ കോഴ്സ്\n' +
+    'ഡിസംബർ 2026 • വയനാട് റിസോർട്ട്\n' +
+    'കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി\n\n' +
+    'രജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' +
+    PUBLIC_PORTAL_URL
+};
 
 /**
- * Serves the registration web app HTML.
- * Note: Apps Script HtmlOutput.addMetaTag only allows specific tags such as "viewport".
- * Custom Open Graph / social meta tags are hosted on the GitHub Pages portal.
+ * Handles GET API calls (?action=getConfig / ?action=adminStatus)
+ * and redirects direct browser visits to the GitHub Pages portal.
  */
-function doGet() {
-  var output = HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('അൽ മവദ്ദ | പ്രീ മാരിറ്റൽ കോഴ്സ്')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
+function doGet(e) {
+  var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action).trim() : '';
 
-  if (typeof output.setFaviconUrl === 'function') {
-    output.setFaviconUrl(FAVICON_URL);
+  if (action === 'getConfig') {
+    return jsonResponse_({
+      ok: true,
+      config: loadConfig_()
+    });
   }
-  return output;
+
+  if (action === 'adminStatus') {
+    return jsonResponse_({
+      ok: true,
+      configured: hasAdminPassword_()
+    });
+  }
+
+  var safeUrl = PUBLIC_PORTAL_URL;
+  var html =
+    '<!doctype html><html lang="ml"><head><meta charset="utf-8">' +
+    '<meta http-equiv="refresh" content="0;url=' + safeUrl + '">' +
+    '<title>അൽ മവദ്ദ</title></head>' +
+    '<body style="font-family:sans-serif;text-align:center;padding:40px;background:#F5F2E9;color:#103B30">' +
+    '<p>രജിസ്ട്രേഷൻ പേജിലേക്ക് മാറ്റുന്നു...</p>' +
+    '<p><a href="' + safeUrl + '" style="color:#103B30;font-weight:700">' + safeUrl + '</a></p>' +
+    '<script>window.top.location.replace("' + safeUrl + '");</script>' +
+    '</body></html>';
+
+  return HtmlService.createHtmlOutput(html)
+    .setTitle('അൽ മവദ്ദ | പ്രീ മാരിറ്റൽ കോഴ്സ്')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
 }
 
 /**
- * Optional JSON POST endpoint using the exact same validation and storage pipeline.
+ * Unified JSON POST API for registration and authenticated admin operations.
  */
 function doPost(e) {
   var payload = {};
@@ -50,21 +92,29 @@ function doPost(e) {
       message: 'അഭ്യർത്ഥന വായിക്കാൻ സാധിച്ചില്ല. / Invalid request payload.'
     });
   }
-  return jsonResponse_(handleRegistration_(payload));
-}
 
-/**
- * Primary google.script.run entry point from Index.html.
- */
-function registerParticipant(payload) {
-  return handleRegistration_(payload);
-}
+  var action = String(payload.action || 'register').trim();
 
-/**
- * Backward-compatible alias in case older clients call submitRegistration.
- */
-function submitRegistration(payload) {
-  return handleRegistration_(payload);
+  switch (action) {
+    case 'register':
+      return jsonResponse_(handleRegistration_(payload));
+    case 'adminLogin':
+      return jsonResponse_(handleAdminLogin_(payload));
+    case 'adminLogout':
+      return jsonResponse_(handleAdminLogout_(payload));
+    case 'adminDashboard':
+      return jsonResponse_(withAdminAuth_(payload, handleAdminDashboard_));
+    case 'adminUpdateConfig':
+      return jsonResponse_(withAdminAuth_(payload, handleAdminUpdateConfig_));
+    case 'adminSaveRegistration':
+      return jsonResponse_(withAdminAuth_(payload, handleAdminSaveRegistration_));
+    case 'adminDeleteRegistration':
+      return jsonResponse_(withAdminAuth_(payload, handleAdminDeleteRegistration_));
+    case 'adminChangePassword':
+      return jsonResponse_(withAdminAuth_(payload, handleAdminChangePassword_));
+    default:
+      return jsonResponse_({ ok: false, message: 'Unknown action.' });
+  }
 }
 
 function jsonResponse_(obj) {
@@ -73,47 +123,43 @@ function jsonResponse_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Core validation, deduplication, ID generation, and spreadsheet append logic.
- */
+/* ============================================================================
+ * Public Registration Pipeline
+ * ==========================================================================*/
+
 function handleRegistration_(payload) {
   payload = payload || {};
+  var config = loadConfig_();
+  if (config.isOpen === false) {
+    return {
+      ok: false,
+      closed: true,
+      message: config.closedMessage || DEFAULT_CONFIG.closedMessage
+    };
+  }
+
   var validation = validatePayload_(payload);
   if (!validation.ok) {
     return validation;
   }
 
   var clean = validation.data;
-  var isDryRun = payload.dryRun === true || payload.dryRun === 'true';
-  var isTestMode = payload.testMode === true || payload.testMode === 'true';
-
-  if (isDryRun) {
-    return {
-      ok: true,
-      dryRun: true,
-      registrationId: 'AMW-2026-TEST',
-      timestamp: formatNow_(),
-      participant: clean,
-      message: 'Dry-run validation passed without writing to Google Sheets.'
-    };
-  }
-
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(15000);
   } catch (lockErr) {
     return {
       ok: false,
-      message: 'സിസ്റ്റം ഇപ്പോൾ തിരക്കിലാണ്. ദയവായി കുറച്ച് നിമിഷങ്ങൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കുക. / Server is busy, please try again.'
+      message: 'സിസ്റ്റം ഇപ്പോൾ തിരക്കിലാണ്. ദയവായി വീണ്ടും ശ്രമിക്കുക. / Server is busy, please try again.'
     };
   }
 
   try {
     var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    var sheet = getTargetSheet_(ss, isTestMode);
+    var sheet = getMainSheet_(ss);
     var layout = ensureHeadersAndMap_(sheet);
 
-    var existing = findExistingDuplicate_(sheet, layout, clean.contactNumber);
+    var existing = findExistingDuplicate_(sheet, layout, clean.contactNumber, -1);
     if (existing) {
       return {
         ok: false,
@@ -146,13 +192,12 @@ function handleRegistration_(payload) {
       registrationId: regId,
       timestamp: timestamp,
       participant: clean,
-      testMode: isTestMode,
       message: 'രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി! / Registration completed successfully!'
     };
   } catch (err) {
     return {
       ok: false,
-      message: 'രജിസ്ട്രേഷൻ സേവ് ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക. / Failed to save registration.'
+      message: 'രജിസ്ട്രേഷൻ സേവ് ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു. / Failed to save registration.'
     };
   } finally {
     lock.releaseLock();
@@ -255,15 +300,21 @@ function formatNow_() {
   return Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
 }
 
-function getTargetSheet_(ss, isTestMode) {
-  if (isTestMode) {
-    var testSheet = ss.getSheetByName(TEST_SHEET_NAME);
-    if (!testSheet) {
-      testSheet = ss.insertSheet(TEST_SHEET_NAME);
+/* ============================================================================
+ * Spreadsheet Helpers
+ * ==========================================================================*/
+
+function getMainSheet_(ss) {
+  var named = ss.getSheetByName(DEFAULT_SHEET_NAME);
+  if (named) return named;
+
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getName() !== SETTINGS_SHEET_NAME) {
+      return sheets[i];
     }
-    return testSheet;
   }
-  return ss.getSheetByName(DEFAULT_SHEET_NAME) || ss.getSheets()[0];
+  return ss.insertSheet(DEFAULT_SHEET_NAME);
 }
 
 function ensureHeadersAndMap_(sheet) {
@@ -314,7 +365,6 @@ function ensureHeadersAndMap_(sheet) {
     }
   }
 
-  // Fallback indices if custom headers were partial
   var nextFreeCol = rawHeaders.filter(function (v) { return String(v || '').trim() !== ''; }).length;
   var requiredCols = [
     ['registrationId', 'Registration ID'],
@@ -357,17 +407,19 @@ function buildRowArray_(layout, record) {
   return row;
 }
 
-function findExistingDuplicate_(sheet, layout, normalizedContact) {
+function findExistingDuplicate_(sheet, layout, normalizedContact, ignoreRowNumber) {
   var lastRow = sheet.getLastRow();
-  if (lastRow <= 1) {
-    return null;
-  }
+  if (lastRow <= 1) return null;
+
   var rows = sheet.getRange(2, 1, lastRow - 1, layout.colCount).getValues();
   for (var i = 0; i < rows.length; i++) {
+    var rowNum = i + 2;
+    if (rowNum === ignoreRowNumber) continue;
     var existingContact = normalizeIndianMobile_(rows[i][layout.map.contactNumber]);
     if (existingContact && existingContact === normalizedContact) {
       return {
-        id: String(rows[i][layout.map.registrationId] || '').trim()
+        id: String(rows[i][layout.map.registrationId] || '').trim(),
+        rowNumber: rowNum
       };
     }
   }
@@ -383,9 +435,7 @@ function generateUniqueId_(sheet, layout) {
     var idValues = sheet.getRange(2, layout.map.registrationId + 1, lastRow - 1, 1).getValues();
     for (var i = 0; i < idValues.length; i++) {
       var val = String(idValues[i][0] || '').trim();
-      if (val) {
-        existingIds[val] = true;
-      }
+      if (val) existingIds[val] = true;
     }
   }
 
@@ -397,4 +447,359 @@ function generateUniqueId_(sheet, layout) {
   } while (existingIds[candidate]);
 
   return candidate;
+}
+
+function formatDateCell_(val) {
+  if (val instanceof Date) {
+    return Utilities.formatDate(val, TIMEZONE, 'yyyy-MM-dd');
+  }
+  return String(val || '').trim();
+}
+
+function formatTimestampCell_(val) {
+  if (val instanceof Date) {
+    return Utilities.formatDate(val, TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(val || '').trim();
+}
+
+/* ============================================================================
+ * Dynamic Event Settings (Settings Sheet)
+ * ==========================================================================*/
+
+function loadConfig_() {
+  var cfg = {};
+  var key;
+  for (key in DEFAULT_CONFIG) {
+    if (Object.prototype.hasOwnProperty.call(DEFAULT_CONFIG, key)) {
+      cfg[key] = DEFAULT_CONFIG[key];
+    }
+  }
+
+  try {
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var settingsSheet = ss.getSheetByName(SETTINGS_SHEET_NAME);
+    if (!settingsSheet || settingsSheet.getLastRow() < 2) {
+      return cfg;
+    }
+
+    var rows = settingsSheet.getRange(2, 1, settingsSheet.getLastRow() - 1, 2).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var k = String(rows[i][0] || '').trim();
+      var v = rows[i][1];
+      if (!k || !Object.prototype.hasOwnProperty.call(cfg, k)) continue;
+      if (k === 'isOpen') {
+        cfg.isOpen = String(v).toLowerCase() !== 'false' && v !== false;
+      } else {
+        cfg[k] = String(v === undefined || v === null ? '' : v);
+      }
+    }
+  } catch (err) {
+    // Return defaults if Settings tab has not been created yet
+  }
+  return cfg;
+}
+
+function saveConfig_(nextConfig) {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var settingsSheet = ss.getSheetByName(SETTINGS_SHEET_NAME);
+  if (!settingsSheet) {
+    settingsSheet = ss.insertSheet(SETTINGS_SHEET_NAME);
+  }
+
+  var keys = Object.keys(DEFAULT_CONFIG);
+  var rows = [['Key', 'Value']];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var val = Object.prototype.hasOwnProperty.call(nextConfig, k) ? nextConfig[k] : DEFAULT_CONFIG[k];
+    if (k === 'isOpen') {
+      val = val === false || String(val).toLowerCase() === 'false' ? 'false' : 'true';
+    } else {
+      val = sanitizeCell_(String(val === undefined || val === null ? '' : val));
+    }
+    rows.push([k, val]);
+  }
+
+  settingsSheet.clearContents();
+  settingsSheet.getRange(1, 1, rows.length, 2).setValues(rows);
+  settingsSheet.getRange(1, 1, 1, 2).setFontWeight('bold');
+  SpreadsheetApp.flush();
+}
+
+/* ============================================================================
+ * Admin Authentication & Session Management
+ * ==========================================================================*/
+
+/**
+ * Run once in the Apps Script editor (or set Script Property ADMIN_PASSWORD)
+ * to configure the initial admin password securely.
+ */
+function setAdminPassword(newPassword) {
+  var clean = String(newPassword || '').trim();
+  if (clean.length < 6) {
+    throw new Error('Password must be at least 6 characters.');
+  }
+  var salt = Utilities.getUuid();
+  var hash = sha256Hex_(salt + ':' + clean);
+  var props = PropertiesService.getScriptProperties();
+  props.setProperties({
+    ADMIN_PASSWORD_SALT: salt,
+    ADMIN_PASSWORD_HASH: hash
+  });
+  props.deleteProperty('ADMIN_PASSWORD');
+  return true;
+}
+
+function hasAdminPassword_() {
+  var props = PropertiesService.getScriptProperties();
+  return Boolean(props.getProperty('ADMIN_PASSWORD_HASH') || props.getProperty('ADMIN_PASSWORD'));
+}
+
+function verifyAdminPassword_(candidate) {
+  var props = PropertiesService.getScriptProperties();
+  var hash = props.getProperty('ADMIN_PASSWORD_HASH');
+  var salt = props.getProperty('ADMIN_PASSWORD_SALT');
+
+  if (hash && salt) {
+    return sha256Hex_(salt + ':' + String(candidate || '')) === hash;
+  }
+
+  var plain = props.getProperty('ADMIN_PASSWORD');
+  if (plain && String(candidate || '') === String(plain)) {
+    // Upgrade plaintext Script Property to salted SHA-256 on first successful login
+    setAdminPassword(plain);
+    return true;
+  }
+  return false;
+}
+
+function sha256Hex_(input) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, input, Utilities.Charset.UTF_8);
+  var out = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var b = (bytes[i] + 256) % 256;
+    out += (b < 16 ? '0' : '') + b.toString(16);
+  }
+  return out;
+}
+
+function handleAdminLogin_(payload) {
+  if (!hasAdminPassword_()) {
+    return {
+      ok: false,
+      needsSetup: true,
+      message: 'Admin password is not configured yet in Apps Script Project Settings.'
+    };
+  }
+
+  var cache = CacheService.getScriptCache();
+  var attempts = Number(cache.get('amw_admin_fail_count') || '0');
+  if (attempts >= MAX_LOGIN_ATTEMPTS) {
+    return {
+      ok: false,
+      rateLimited: true,
+      message: 'അനവധി തെറ്റായ ശ്രമങ്ങൾ. 5 മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക. / Too many failed attempts. Try again in 5 minutes.'
+    };
+  }
+
+  var password = String(payload.password || '');
+  if (!password || !verifyAdminPassword_(password)) {
+    cache.put('amw_admin_fail_count', String(attempts + 1), 300);
+    return {
+      ok: false,
+      message: 'തെറ്റായ പാസ്‌വേഡ്. / Incorrect admin password.'
+    };
+  }
+
+  cache.remove('amw_admin_fail_count');
+  var token = Utilities.getUuid() + '-' + Utilities.getUuid();
+  cache.put('amw_sess_' + token, '1', SESSION_TTL_SECONDS);
+
+  return {
+    ok: true,
+    token: token,
+    expiresIn: SESSION_TTL_SECONDS
+  };
+}
+
+function handleAdminLogout_(payload) {
+  var token = String(payload.token || '').trim();
+  if (token) {
+    CacheService.getScriptCache().remove('amw_sess_' + token);
+  }
+  return { ok: true };
+}
+
+function withAdminAuth_(payload, handler) {
+  var token = String((payload && payload.token) || '').trim();
+  if (!token || CacheService.getScriptCache().get('amw_sess_' + token) !== '1') {
+    return {
+      ok: false,
+      unauthorized: true,
+      message: 'സെഷൻ അവസാനിച്ചു. ദയവായി വീണ്ടും ലോഗിൻ ചെയ്യുക. / Session expired. Please sign in again.'
+    };
+  }
+  // Refresh TTL on active use
+  CacheService.getScriptCache().put('amw_sess_' + token, '1', SESSION_TTL_SECONDS);
+  return handler(payload);
+}
+
+/* ============================================================================
+ * Authenticated Admin Operations
+ * ==========================================================================*/
+
+function handleAdminDashboard_() {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sheet = getMainSheet_(ss);
+  var layout = ensureHeadersAndMap_(sheet);
+  var config = loadConfig_();
+
+  var registrations = [];
+  var lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    var rows = sheet.getRange(2, 1, lastRow - 1, layout.colCount).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var name = String(r[layout.map.name] || '').trim();
+      var contact = normalizeIndianMobile_(r[layout.map.contactNumber]) || String(r[layout.map.contactNumber] || '').replace(/^'/, '').trim();
+      if (!name && !contact) continue;
+      registrations.push({
+        rowNumber: i + 2,
+        registrationId: String(r[layout.map.registrationId] || '').trim(),
+        timestamp: formatTimestampCell_(r[layout.map.timestamp]),
+        name: name,
+        dob: formatDateCell_(r[layout.map.dob]),
+        contactNumber: contact,
+        whatsappNumber: normalizeIndianMobile_(r[layout.map.whatsappNumber]) || String(r[layout.map.whatsappNumber] || '').replace(/^'/, '').trim(),
+        place: String(r[layout.map.place] || '').trim()
+      });
+    }
+  }
+
+  return {
+    ok: true,
+    config: config,
+    registrations: registrations.reverse()
+  };
+}
+
+function handleAdminUpdateConfig_(payload) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var current = loadConfig_();
+    var incoming = payload.config || {};
+    var next = {};
+    var keys = Object.keys(DEFAULT_CONFIG);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (Object.prototype.hasOwnProperty.call(incoming, k)) {
+        next[k] = incoming[k];
+      } else {
+        next[k] = current[k];
+      }
+    }
+    saveConfig_(next);
+    return {
+      ok: true,
+      config: loadConfig_(),
+      message: 'ക്രമീകരണങ്ങൾ വിജയകരമായി അപ്ഡേറ്റ് ചെയ്തു. / Settings updated successfully.'
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleAdminSaveRegistration_(payload) {
+  var validation = validatePayload_(payload);
+  if (!validation.ok) return validation;
+
+  var clean = validation.data;
+  var rowNumber = Number(payload.rowNumber || 0);
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sheet = getMainSheet_(ss);
+    var layout = ensureHeadersAndMap_(sheet);
+
+    var duplicate = findExistingDuplicate_(sheet, layout, clean.contactNumber, rowNumber > 1 ? rowNumber : -1);
+    if (duplicate) {
+      return {
+        ok: false,
+        message: 'ഈ ഫോൺ നമ്പർ (' + clean.contactNumber + ') മറ്റൊരു രജിസ്ട്രേഷനിൽ ഉപയോഗിച്ചിട്ടുണ്ട്.'
+      };
+    }
+
+    if (rowNumber >= 2 && rowNumber <= sheet.getLastRow()) {
+      var existingRow = sheet.getRange(rowNumber, 1, 1, layout.colCount).getValues()[0];
+      existingRow[layout.map.name] = sanitizeCell_(clean.name);
+      existingRow[layout.map.dob] = clean.dob;
+      existingRow[layout.map.contactNumber] = "'" + clean.contactNumber;
+      existingRow[layout.map.whatsappNumber] = "'" + clean.whatsappNumber;
+      existingRow[layout.map.place] = sanitizeCell_(clean.place);
+      sheet.getRange(rowNumber, 1, 1, layout.colCount).setValues([existingRow]);
+      SpreadsheetApp.flush();
+      return { ok: true, message: 'വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തു. / Registration updated.' };
+    }
+
+    var regId = generateUniqueId_(sheet, layout);
+    var timestamp = formatNow_();
+    var rowValues = buildRowArray_(layout, {
+      registrationId: regId,
+      timestamp: timestamp,
+      name: sanitizeCell_(clean.name),
+      dob: clean.dob,
+      contactNumber: "'" + clean.contactNumber,
+      whatsappNumber: "'" + clean.whatsappNumber,
+      place: sanitizeCell_(clean.place)
+    });
+    sheet.appendRow(rowValues);
+    SpreadsheetApp.flush();
+    return {
+      ok: true,
+      registrationId: regId,
+      message: 'പുതിയ രജിസ്ട്രേഷൻ ചേർത്തു. / Registration added.'
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleAdminDeleteRegistration_(payload) {
+  var rowNumber = Number(payload.rowNumber || 0);
+  if (rowNumber < 2) {
+    return { ok: false, message: 'Invalid row number.' };
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sheet = getMainSheet_(ss);
+    if (rowNumber > sheet.getLastRow()) {
+      return { ok: false, message: 'Row not found.' };
+    }
+    sheet.deleteRow(rowNumber);
+    SpreadsheetApp.flush();
+    return { ok: true, message: 'രജിസ്ട്രേഷൻ നീക്കം ചെയ്തു. / Registration deleted.' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleAdminChangePassword_(payload) {
+  var currentPassword = String(payload.currentPassword || '');
+  var newPassword = String(payload.newPassword || '').trim();
+
+  if (!verifyAdminPassword_(currentPassword)) {
+    return { ok: false, message: 'നിലവിലെ പാസ്‌വേഡ് തെറ്റാണ്. / Current password is incorrect.' };
+  }
+  if (newPassword.length < 6) {
+    return { ok: false, message: 'പുതിയ പാസ്‌വേഡിന് കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം. / New password must be at least 6 characters.' };
+  }
+
+  setAdminPassword(newPassword);
+  return { ok: true, message: 'അഡ്മിൻ പാസ്‌വേഡ് മാറ്റിയിരിക്കുന്നു. / Admin password updated.' };
 }

@@ -1,22 +1,16 @@
-# Al Mawadda — Pre-Marital Course Registration
+# Al Mawadda — Pre-Marital Course Registration & Admin Portal
 
 **അൽ മവദ്ദ (المَوَدَّة) | പ്രീ മാരിറ്റൽ കോഴ്സ്**  
-**December 2026 • Wayanad Resort**  
-Organized by **കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി** (Kolappa Mahallu Muslim Jama-ath Committee)
+Organized by **കൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി**
 
 ---
 
-## Architecture Overview
+## Live URLs
 
-This project combines two complementary layers so registrants get a clean short link with a rich WhatsApp/social preview while preserving secure Google Apps Script + Google Sheets integration:
+- **Public Registration Portal**: `https://afvndesigns.github.io/al-mawadda/`
+- **Password-Protected Admin Dashboard**: `https://afvndesigns.github.io/al-mawadda/admin`
 
-1. **GitHub Pages Portal (`index.html`, `preview.jpg`, favicons, manifest)**
-   - Hosted at `https://afvndesigns.github.io/al-mawadda/`
-   - Serves complete Open Graph (`og:*`), Twitter/X, canonical, and favicon metadata for WhatsApp and social sharing.
-   - Automatically redirects visitors to the deployed Google Apps Script Web App (`/exec`) while providing a manual fallback button.
-2. **Google Apps Script Web App (`gas/Code.gs`, `gas/Index.html`, `gas/appsscript.json`)**
-   - Uses `HtmlService` + `google.script.run` to render the Islamic-inspired bilingual registration form and write validated records directly into Google Spreadsheet `1u0F4xXS4TkYyeTXXJ0p8O0xR5DFayKPZhsRWJSQIQoA`.
-   - Keeps spreadsheet access private under the deploying Google account (`Execute as: Me`, `Who has access: Anyone`).
+All user-facing pages run directly on GitHub Pages (`afvndesigns.github.io/al-mawadda`), while Google Apps Script (`gas/Code.gs`) serves solely as the secure backend API connected to the existing Google Spreadsheet.
 
 ---
 
@@ -24,10 +18,12 @@ This project combines two complementary layers so registrants get a clean short 
 
 ```text
 al-mawadda/
-├── index.html                  # GitHub Pages portal & WhatsApp Open Graph preview
+├── index.html                  # Public landing & registration form + Open Graph metadata
+├── admin/
+│   └── index.html              # Password-protected Admin dashboard (manage & share)
 ├── preview.jpg                 # Social sharing artwork (1230x644)
 ├── favicon.ico                 # Multi-size favicon (16x16 + 32x32)
-├── favicon.svg                 # Scalable vector favicon
+├── favicon.svg                 # Vector favicon
 ├── favicon-16x16.png           # 16x16 PNG favicon
 ├── favicon-32x32.png           # 32x32 PNG favicon
 ├── apple-touch-icon.png        # 180x180 iOS touch icon
@@ -37,11 +33,8 @@ al-mawadda/
 │   ├── icon-192.png            # PWA icon (192x192)
 │   └── icon-512.png            # PWA icon (512x512)
 ├── gas/
-│   ├── Code.gs                 # Apps Script backend (validation, locking, sheet append)
-│   ├── Index.html              # Apps Script registration UI (google.script.run)
+│   ├── Code.gs                 # Apps Script JSON API backend (Sheets + Auth + Settings)
 │   └── appsscript.json         # Apps Script manifest (Asia/Kolkata, V8)
-├── tests/
-│   └── validate_project.py     # Local structural, asset, metadata, and logic tests
 ├── .clasp.json                 # clasp project config (rootDir: "gas")
 ├── .gitignore                  # Excludes credentials, secrets, and data exports
 └── README.md
@@ -49,60 +42,29 @@ al-mawadda/
 
 ---
 
-## Registration Fields & Safeguards
+## First-Time Admin Password Setup
 
-Mandatory fields stored in the existing Google Spreadsheet:
-
-1. **പേര് / Full Name**
-2. **ജനനത്തീയതി / Date of Birth** (rejects future dates and invalid dates)
-3. **ഫോൺ നമ്പർ / Contact Number** (10-digit Indian mobile validation `^[6-9]\d{9}$`)
-4. **വാട്സാപ്പ് നമ്പർ / WhatsApp Number** (10-digit Indian mobile validation + one-click copy/sync from Contact Number)
-5. **സ്ഥലം / Place**
-
-Additional safeguards in `gas/Code.gs`:
-- Fixes the `HtmlOutput.addMetaTag` exception by restricting Apps Script `addMetaTag` strictly to `viewport`.
-- Uses `LockService.getScriptLock()` to prevent race conditions.
-- Generates unique registration IDs (`AMW-2026-0001`, etc.) checked against existing rows.
-- Prevents duplicate registrations by normalized Contact Number.
-- Sanitizes text cells against spreadsheet formula injection.
-- Supports `testMode: true` (writes to `Test_Registrations`) and `dryRun: true` (validates without writing) so testing never pollutes production records.
+1. Open your Google Apps Script project (`https://script.google.com`).
+2. Go to **Project Settings -> Script Properties -> Add script property**:
+   - Property: `ADMIN_PASSWORD`
+   - Value: your chosen admin password (minimum 6 characters)
+3. Sign in at `https://afvndesigns.github.io/al-mawadda/admin`. On first login, the backend automatically converts `ADMIN_PASSWORD` into a salted SHA-256 hash (`ADMIN_PASSWORD_HASH` + `ADMIN_PASSWORD_SALT`) and deletes the plaintext property. You can change the password anytime inside the Admin Dashboard under **Share & Security**.
 
 ---
 
-## Deployment Instructions
+## Deployment Commands
 
-### 1. GitHub Pages (Frontend Portal & Assets)
-
-Push changes to `main` on `afvndesigns/al-mawadda`:
+### Frontend & Admin Portal (GitHub Pages)
 
 ```bash
-git add .
-git commit -m "Update Al Mawadda portal and Apps Script source"
+git add -A
+git commit -m "Update Al Mawadda portal"
 git push origin main
 ```
 
-GitHub Pages serves from branch `main` (`/` root) at:
-`https://afvndesigns.github.io/al-mawadda/`
-
-### 2. Google Apps Script (Backend & Registration Form) via `clasp`
-
-Install `clasp` (if not already installed) and authenticate once as the Apps Script owner (`farhan.vn.005@gmail.com`):
-
-```bash
-npm install -g @google/clasp
-clasp login
-```
-
-Push the updated `gas/` files to Script ID `1FEbnIsXjCfopd4COI6zi_hC6rRET2mpUH03BvIRr5BGifCHIUtQSjl-p`:
+### Apps Script Backend (`clasp`)
 
 ```bash
 clasp push
+clasp deploy --deploymentId AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D --description "Update backend API"
 ```
-
-Update the existing production deployment (`AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D`) without changing the `/exec` URL:
-
-```bash
-clasp deploy --deploymentId AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D --description "Al Mawadda registration UI & backend update"
-```
-
-*(Never commit `~/.clasprc.json` or any OAuth tokens to Git.)*

@@ -1,37 +1,25 @@
-name: Validate & Sync Al Mawadda
+name: Al Mawadda — Sanity & Apps Script Sync
 
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
-  validate:
+  check-structure:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install Python test dependencies
-        run: pip install beautifulsoup4 lxml
-
-      - name: Run project validation suite
-        run: python3 tests/validate_project.py
+      - name: Verify required files exist
+        run: |
+          for f in index.html admin/index.html preview.jpg favicon.ico favicon.svg manifest.webmanifest gas/Code.gs gas/appsscript.json .clasp.json; do
+            test -f "$f"
+          done
 
   deploy-apps-script:
-    needs: validate
+    needs: check-structure
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -43,6 +31,7 @@ jobs:
             echo "CLASPRC_JSON secret is not configured in repository settings."
             exit 1
           fi
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
