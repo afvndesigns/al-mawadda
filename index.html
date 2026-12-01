@@ -113,6 +113,20 @@
       padding: 25px 23px;
     }
 
+    .step-view {
+      display: none;
+    }
+
+    .step-view.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .form-area h3 {
       text-align: center;
       font-size: 23px;
@@ -127,6 +141,51 @@
       margin-bottom: 22px;
     }
 
+    .intro-box {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    .intro-box p {
+      margin: 8px 0 6px;
+      font-size: 14px;
+      color: #556862;
+      line-height: 1.65;
+    }
+
+    .top-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      width: auto;
+      margin: 0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #dce4de;
+      background: #fafcfb;
+      color: #18352f;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: #edf1ed;
+    }
+
+    .step-tag {
+      font-size: 12px;
+      font-weight: bold;
+      color: #173e35;
+      background: #edf1ed;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
     .closed-box {
       display: none;
       padding: 16px;
@@ -137,6 +196,7 @@
       text-align: center;
       font-size: 14px;
       font-weight: bold;
+      margin-top: 12px;
     }
 
     .closed-box.visible {
@@ -210,7 +270,7 @@
       display: block;
     }
 
-    button {
+    button.primary-btn {
       width: 100%;
       border: none;
       background: #173e35;
@@ -220,16 +280,16 @@
       font-size: 17px;
       font-family: inherit;
       font-weight: bold;
-      margin-top: 25px;
+      margin-top: 22px;
       cursor: pointer;
       transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
-    button:hover:not(:disabled) {
+    button.primary-btn:hover:not(:disabled) {
       background: #102f2b;
     }
 
-    button:disabled {
+    button.primary-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -242,13 +302,8 @@
     }
 
     .success-box {
-      display: none;
       text-align: center;
       padding: 10px 4px;
-    }
-
-    .success-box.visible {
-      display: block;
     }
 
     .success-id {
@@ -277,15 +332,20 @@
     }
 
     .btn-outline {
+      width: 100%;
       background: #ffffff;
       color: #173e35;
       border: 1px solid #dce4de;
+      border-radius: 10px;
       margin-top: 10px;
       padding: 13px;
       font-size: 14px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .btn-outline:hover:not(:disabled) {
+    .btn-outline:hover {
       background: #f5f7f4;
     }
 
@@ -323,9 +383,25 @@
 
     <div class="form-area">
 
-      <div id="closedBox" class="closed-box"></div>
+      <!-- PAGE 1: Intro + Next Button -->
+      <div id="stepIntro" class="step-view active">
+        <div class="intro-box">
+          <h3>രജിസ്ട്രേഷൻ</h3>
+          <p>പരിപാടിയിൽ പങ്കെടുക്കുന്നതിനായി രജിസ്ട്രേഷൻ ഫോം പൂരിപ്പിക്കാൻ താഴെയുള്ള ബട്ടൺ ക്ലിക്ക് ചെയ്യുക.</p>
+          <div id="closedBox" class="closed-box"></div>
+          <button type="button" id="nextBtn" class="primary-btn">
+            അടുത്തത് (Next) →
+          </button>
+        </div>
+      </div>
 
-      <div id="formWrap">
+      <!-- PAGE 2: Registration Form (only after Next click) -->
+      <div id="stepForm" class="step-view">
+        <div class="top-nav-row">
+          <button type="button" id="backBtn" class="back-btn">← തിരികെ</button>
+          <span class="step-tag">ഘട്ടം 2 / 2</span>
+        </div>
+
         <h3>രജിസ്ട്രേഷൻ</h3>
         <div class="subtitle">
           നിങ്ങളുടെ വിവരങ്ങൾ താഴെ നൽകുക
@@ -357,7 +433,7 @@
           <input id="place" name="place" type="text" autocomplete="address-level2" placeholder="നിങ്ങളുടെ സ്ഥലം" maxlength="120" required>
           <p class="field-error" id="err-place"></p>
 
-          <button id="submitBtn" type="submit">
+          <button id="submitBtn" type="submit" class="primary-btn">
             രജിസ്റ്റർ ചെയ്യുക
           </button>
 
@@ -366,14 +442,18 @@
         <div id="message" role="alert" aria-live="polite"></div>
       </div>
 
-      <div id="successBox" class="success-box" aria-live="polite">
-        <h3>രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h3>
-        <div class="success-id">Registration ID: <span id="confirmRegId">AMW-2026-0001</span></div>
-        <div style="font-size:13px;color:#4a635d;margin-bottom:14px;" id="confirmSummary"></div>
-        <a id="shareWaBtn" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" href="#">
-          വാട്സ്ആപ്പിൽ പങ്കിടുക (Share on WhatsApp)
-        </a>
-        <button type="button" id="registerAnotherBtn" class="btn-outline">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+      <!-- PAGE 3: Success Confirmation -->
+      <div id="stepSuccess" class="step-view" aria-live="polite">
+        <div class="success-box">
+          <h3>രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h3>
+          <div class="success-id">Registration ID: <span id="confirmRegId">AMW-2026-0001</span></div>
+          <div style="font-size:13px;color:#4a635d;margin-bottom:14px;" id="confirmSummary"></div>
+          <a id="shareWaBtn" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" href="#">
+            വാട്സ്ആപ്പിൽ പങ്കിടുക (Share on WhatsApp)
+          </a>
+          <button type="button" id="registerAnotherBtn" class="btn-outline">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+          <button type="button" id="goHomeBtn" class="btn-outline">ഹോം പേജിലേക്ക്</button>
+        </div>
       </div>
 
     </div>
@@ -391,10 +471,15 @@
       var API_URL = 'https://script.google.com/macros/s/AKfycbzo-N5H5yOTxhlWlAeX6s80A0nrK4Tcbz8hWpPdfpaq372j89CQiyw-eaxUt6cnh15D/exec';
       var SHARE_URL = 'https://afvndesigns.github.io/al-mawadda/';
 
-      var form = document.getElementById('registrationForm');
-      var formWrap = document.getElementById('formWrap');
-      var successBox = document.getElementById('successBox');
+      var stepIntro = document.getElementById('stepIntro');
+      var stepForm = document.getElementById('stepForm');
+      var stepSuccess = document.getElementById('stepSuccess');
+      var nextBtn = document.getElementById('nextBtn');
+      var backBtn = document.getElementById('backBtn');
+      var goHomeBtn = document.getElementById('goHomeBtn');
       var closedBox = document.getElementById('closedBox');
+
+      var form = document.getElementById('registrationForm');
       var button = document.getElementById('submitBtn');
       var message = document.getElementById('message');
 
@@ -408,8 +493,44 @@
       var registerAnotherBtn = document.getElementById('registerAnotherBtn');
 
       var isSubmitting = false;
+      var isRegistrationOpen = true;
       var currentShareText =
         'المودة\nഅൽ മവദ്ദ — പ്രീ മാരിറ്റൽ കോഴ്സ്\n📅 ഡിസംബർ 2026 | 📍 വയനാട് റിസോർട്ട്\nകൊളപ്പ മഹല്ല് മുസ്ലിം ജമാഅത്ത് കമ്മിറ്റി\n\nരജിസ്ട്രേഷനായി താഴെയുള്ള ലിങ്ക് തുറക്കുക:\n' + SHARE_URL;
+
+      function showStep(target, pushHash) {
+        [stepIntro, stepForm, stepSuccess].forEach(function (el) {
+          el.classList.toggle('active', el === target);
+        });
+        if (pushHash) {
+          var nextHash = target === stepForm ? '#register' : (target === stepSuccess ? '#done' : '#home');
+          if (window.location.hash !== nextHash) {
+            try { history.pushState({ step: nextHash }, '', nextHash); } catch (_) { window.location.hash = nextHash; }
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      nextBtn.addEventListener('click', function () {
+        if (!isRegistrationOpen) return;
+        showStep(stepForm, true);
+        setTimeout(function () { nameEl.focus(); }, 180);
+      });
+
+      backBtn.addEventListener('click', function () {
+        showStep(stepIntro, true);
+      });
+
+      goHomeBtn.addEventListener('click', function () {
+        showStep(stepIntro, true);
+      });
+
+      window.addEventListener('popstate', function () {
+        if (window.location.hash === '#register' && isRegistrationOpen) {
+          showStep(stepForm, false);
+        } else {
+          showStep(stepIntro, false);
+        }
+      });
 
       function getTodayIso() {
         var d = new Date();
@@ -444,12 +565,20 @@
             currentShareText = c.shareMessage.trim();
           }
           if (c.isOpen === false) {
+            isRegistrationOpen = false;
             closedBox.textContent = c.closedMessage || 'രജിസ്ട്രേഷൻ ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു.';
             closedBox.classList.add('visible');
-            formWrap.style.display = 'none';
+            nextBtn.style.display = 'none';
+            if (stepForm.classList.contains('active')) {
+              showStep(stepIntro, true);
+            }
           }
         })
         .catch(function () {});
+
+      if (window.location.hash === '#register') {
+        showStep(stepForm, false);
+      }
 
       function normalizeMobile(raw) {
         var digits = String(raw || '').replace(/\D/g, '');
@@ -569,8 +698,7 @@
         sameCheck.checked = false;
         whatsappEl.readOnly = false;
         clearErrors();
-        successBox.classList.remove('visible');
-        formWrap.style.display = 'block';
+        showStep(stepForm, true);
         nameEl.focus();
       });
 
@@ -617,8 +745,7 @@
               document.getElementById('confirmRegId').textContent = res.registrationId || 'AMW-2026';
               document.getElementById('confirmSummary').textContent = p.name + ' • ' + p.contactNumber + ' • ' + p.place;
               shareWaBtn.href = 'https://wa.me/?text=' + encodeURIComponent(currentShareText);
-              formWrap.style.display = 'none';
-              successBox.classList.add('visible');
+              showStep(stepSuccess, true);
             } else {
               if (res && res.fieldErrors) {
                 Object.keys(res.fieldErrors).forEach(function (k) { showFieldError(k, res.fieldErrors[k]); });
